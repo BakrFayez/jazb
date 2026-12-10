@@ -1,0 +1,7 @@
+{
+  "appExeMatchesPatchedPE": true,
+  "sha256": "13bfbe2cbc13cb054bfe74602a33dd71a33e42b0bfcbb362ac667e9c17235b82",
+  "installerBytes": 155000230,
+  "asarMatchesFinalSourceBuild": true,
+  "asarSha256": "a664b4c4a5c1df23694c6a97054052a948781698cbf199e8fee90bd358086eee"
+}

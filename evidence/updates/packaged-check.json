@@ -1,0 +1,10 @@
+{
+  "updater": true,
+  "config": {
+    "owner": "BakrFayez",
+    "repo": "jazb"
+  },
+  "autoDownload": false,
+  "autoInstallOnAppQuit": false,
+  "sha512": true
+}

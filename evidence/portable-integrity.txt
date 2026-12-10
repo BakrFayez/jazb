@@ -1,0 +1,18 @@
+
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 171211481 bytes (164 MiB)
+
+Testing archive: release/Jazb-1.0.0-x64-portable.zip
+--
+Path = release/Jazb-1.0.0-x64-portable.zip
+Type = zip
+Physical Size = 171211481
+
+Everything is Ok
+
+Files: 74
+Size:       387111150
+Compressed: 171211481

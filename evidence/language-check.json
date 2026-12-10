@@ -1,0 +1,12 @@
+{
+  "quickToggle": true,
+  "ltr": true,
+  "rtl": true,
+  "developerIntroTranslated": true,
+  "locales": [
+    "src/locales/ar.json",
+    "src/locales/en.json",
+    "electron/locales/ar.json",
+    "electron/locales/en.json"
+  ]
+}

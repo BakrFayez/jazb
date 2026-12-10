@@ -1,0 +1,19 @@
+[
+  {
+    "file": "release/win-unpacked/Jazb.exe",
+    "bytes": 210897920,
+    "machine": "0x8664",
+    "sha256": "13bfbe2cbc13cb054bfe74602a33dd71a33e42b0bfcbb362ac667e9c17235b82"
+  },
+  {
+    "file": "release/Jazb-1.0.0-x64.exe",
+    "bytes": 155000230,
+    "machine": "0x14c",
+    "sha256": "e25ad9ef15c28d900d08e8c48160c230571ccf5b8a0cfa90b9abd54d90326d4d"
+  },
+  {
+    "file": "release/Jazb-1.0.0-x64-portable.zip",
+    "zipIntegrity": "passed",
+    "entries": 74
+  }
+]

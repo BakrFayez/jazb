@@ -1,0 +1,26 @@
+[
+  {
+    "text": "#4F5D70",
+    "background": "#FFFFFF",
+    "contrast": 6.7,
+    "AA": true
+  },
+  {
+    "text": "#46566A",
+    "background": "#FFFFFF",
+    "contrast": 7.5,
+    "AA": true
+  },
+  {
+    "text": "#BAC3CF",
+    "background": "#12171F",
+    "contrast": 10.1,
+    "AA": true
+  },
+  {
+    "text": "#9AA4B2",
+    "background": "#0B0F14",
+    "contrast": 7.62,
+    "AA": true
+  }
+]

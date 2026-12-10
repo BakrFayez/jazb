@@ -1,0 +1,36 @@
+{
+  "importDeduplicates": true,
+  "exports": [
+    "json",
+    "csv"
+  ],
+  "sessionRestored": "paused",
+  "renderer": {
+    "broken": [],
+    "github": [
+      {
+        "src": "file:///home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/dist/assets/brand/github-dark-24.png",
+        "w": 24
+      },
+      {
+        "src": "file:///home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/dist/assets/brand/github-light-24.png",
+        "w": 24
+      },
+      {
+        "src": "file:///home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/dist/assets/brand/github-dark-16.png",
+        "w": 16
+      },
+      {
+        "src": "file:///home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/dist/assets/brand/github-light-16.png",
+        "w": 16
+      }
+    ],
+    "font": true,
+    "isolation": true
+  },
+  "smallWindow": {
+    "width": 960,
+    "height": 640
+  },
+  "historyBefore": 8
+}

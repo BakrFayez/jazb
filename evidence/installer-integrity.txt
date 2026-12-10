@@ -1,0 +1,23 @@
+
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 155000230 bytes (148 MiB)
+
+Testing archive: release/Jazb-1.0.0-x64.exe
+--
+Path = release/Jazb-1.0.0-x64.exe
+Type = Nsis
+Physical Size = 155000230
+Method = Deflate
+Solid = +
+Headers Size = 23762
+Embedded Stub Size = 204288
+SubType = NSIS-3 Unicode BadCmd=13
+
+Everything is Ok
+
+Files: 77
+Size:       341512073
+Compressed: 155000230

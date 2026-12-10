@@ -1,0 +1,187 @@
+{
+  "simulation": "Random 12 MiB .exe fixture; installer execution intentionally disabled in dev test. Detection, HTTP download, progress and SHA-512 are real.",
+  "detected": {
+    "status": "available",
+    "currentVersion": "1.0.0",
+    "percent": 0,
+    "hidden": false,
+    "config": {
+      "owner": "BakrFayez",
+      "repo": "jazb"
+    },
+    "version": "1.1.0",
+    "notes": "تحسينات الأداء وتجربة تحميل أكثر سلاسة. اختبار محلي موثق."
+  },
+  "progress": {
+    "status": "downloading",
+    "currentVersion": "1.0.0",
+    "percent": 14.0625,
+    "hidden": false,
+    "config": {
+      "owner": "BakrFayez",
+      "repo": "jazb"
+    },
+    "version": "1.1.0",
+    "notes": "تحسينات الأداء وتجربة تحميل أكثر سلاسة. اختبار محلي موثق.",
+    "transferred": 1769472,
+    "total": 12582912
+  },
+  "downloaded": {
+    "status": "downloaded",
+    "currentVersion": "1.0.0",
+    "percent": 100,
+    "hidden": false,
+    "config": {
+      "owner": "BakrFayez",
+      "repo": "jazb"
+    },
+    "version": "1.1.0",
+    "notes": "تحسينات الأداء وتجربة تحميل أكثر سلاسة. اختبار محلي موثق.",
+    "transferred": 12582912,
+    "total": 12582912
+  },
+  "current": {
+    "status": "current",
+    "currentVersion": "1.0.0",
+    "percent": 0,
+    "hidden": false,
+    "config": {
+      "owner": "BakrFayez",
+      "repo": "jazb"
+    }
+  },
+  "offline": {
+    "status": "error",
+    "currentVersion": "1.0.0",
+    "percent": 0,
+    "hidden": false,
+    "config": {
+      "owner": "BakrFayez",
+      "repo": "jazb"
+    }
+  },
+  "hashRejected": {
+    "status": "error",
+    "currentVersion": "1.0.0",
+    "percent": 100,
+    "hidden": false,
+    "config": {
+      "owner": "BakrFayez",
+      "repo": "jazb"
+    },
+    "version": "1.1.0",
+    "notes": "تحسينات الأداء وتجربة تحميل أكثر سلاسة. اختبار محلي موثق.",
+    "transferred": 12582912,
+    "total": 12582912
+  },
+  "privacy": "No nonempty staging ID, cookies, or Authorization on local requests",
+  "requests": [
+    {
+      "url": "/latest.yml?noCache=1k9emga3e",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    },
+    {
+      "url": "/latest.yml?noCache=1k9emgej0",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    },
+    {
+      "url": "/Jazb-test.exe",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    },
+    {
+      "url": "/latest.yml?noCache=1k9emgrlg",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    },
+    {
+      "url": "/latest.yml?noCache=1k9emh5kp",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    },
+    {
+      "url": "/latest.yml?noCache=1k9emhfl3",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    },
+    {
+      "url": "/Jazb-test.exe",
+      "headers": {
+        "host": "127.0.0.1:18765",
+        "connection": "keep-alive",
+        "accept": "*/*",
+        "x-user-staging-id": "",
+        "user-agent": "electron-builder",
+        "cache-control": "no-cache",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": "empty",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "machine": "x64",
+  "fileBytes": 210897920,
+  "iconGroups": [
+    {
+      "id": 1,
+      "language": 1033,
+      "count": 7
+    }
+  ],
+  "versions": [
+    [
+      {
+        "language": {
+          "codepage": 1200,
+          "lang": 1033
+        },
+        "values": {
+          "CompanyName": "بكر فايز",
+          "FileDescription": "جَذب Jazb • Video downloader",
+          "FileVersion": "1.0.0.0",
+          "InternalName": "electron.exe",
+          "LegalCopyright": "© 2026 بكر فايز — github.com/BakrFayez",
+          "OriginalFilename": "Jazb.exe",
+          "ProductName": "جَذب",
+          "ProductVersion": "1.0.0.0",
+          "SquirrelAwareVersion": "1"
+        }
+      },
+      {
+        "language": {
+          "codepage": 1200,
+          "lang": 1025
+        },
+        "values": {
+          "FileVersion": "1.0.0.0",
+          "ProductVersion": "1.0.0.0",
+          "ProductName": "جَذب",
+          "FileDescription": "جَذب Jazb • Video downloader",
+          "CompanyName": "بكر فايز",
+          "LegalCopyright": "© 2026 بكر فايز — github.com/BakrFayez",
+          "OriginalFilename": "Jazb.exe"
+        }
+      }
+    ]
+  ]
+}

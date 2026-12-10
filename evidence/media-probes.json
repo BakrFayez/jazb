@@ -1,0 +1,128 @@
+[
+  {
+    "test": "Public direct MP4 + clipboard cleanup",
+    "path": "/home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/evidence/downloads/run-1796861371900-trailer.mp4 [trailer].mp4",
+    "bytes": 11053871,
+    "duration": "33.002667",
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 853,
+        "height": 480
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "test": "Normal public HTML video page",
+    "path": "/home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/evidence/downloads/run-1796861371900-HTML Video (1) [mov_bbb].mp4",
+    "bytes": 788493,
+    "duration": "10.026667",
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 320,
+        "height": 176
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null
+      },
+      {
+        "codec_type": "data",
+        "codec_name": "bin_data",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "test": "Local HTTP playlist using real W3C trailer media; custom descending order",
+    "path": "/home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/evidence/downloads/01 - Blender — Integration playlist (2) [480p].mp4",
+    "bytes": 11053871,
+    "duration": "33.002667",
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 853,
+        "height": 480
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "test": "Local HTTP playlist using real W3C trailer media; custom descending order",
+    "path": "/home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/evidence/downloads/02 - Blender — Integration playlist (1) [480p].mp4",
+    "bytes": 11053871,
+    "duration": "33.002667",
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 853,
+        "height": 480
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "test": "Local HTML HLS page backed by real segmented W3C media",
+    "path": "/home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/evidence/downloads/stream-32ff10.mp4",
+    "bytes": 11059509,
+    "duration": "33.002667",
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 854,
+        "height": 480
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "test": "Local video to MP3 through bundled FFmpeg",
+    "path": "/home/comma/.comma/station/sessions/ember/c-76fc2ab57b/workspace/jazb/evidence/downloads/clip.mp3",
+    "bytes": 793928,
+    "duration": "33.048000",
+    "streams": [
+      {
+        "codec_type": "audio",
+        "codec_name": "mp3",
+        "width": null,
+        "height": null
+      }
+    ]
+  }
+]

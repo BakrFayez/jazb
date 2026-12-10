@@ -1,0 +1,100 @@
+
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:524288, ASM
+
+Scanning the drive for archives:
+1 file, 155000230 bytes (148 MiB)
+
+Listing archive: release/Jazb-1.0.0-x64.exe
+
+--
+Path = release/Jazb-1.0.0-x64.exe
+Type = Nsis
+Physical Size = 155000230
+Method = Deflate
+Solid = +
+Headers Size = 23762
+Embedded Stub Size = 204288
+SubType = NSIS-3 Unicode BadCmd=13
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2025-03-29 15:32:48 .....        26494    154795938  $PLUGINSDIR/modern-wizard.bmp
+                    .....        14336               $PLUGINSDIR/nsDialogs.dll
+                    .....        28672               $PLUGINSDIR/System.dll
+2026-12-10 00:19:00 .....    210897920               Jazb.exe
+2026-12-10 00:18:20 .....         1096               LICENSE.electron.txt
+2026-12-10 00:18:20 .....     15102119               LICENSES.chromium.html
+2026-12-10 00:18:20 .....       114781               chrome_100_percent.pak
+2026-12-10 00:18:18 .....       186658               chrome_200_percent.pak
+2026-12-10 00:18:20 .....      4741480               d3dcompiler_47.dll
+2026-12-10 00:18:20 .....     26070528               dxcompiler.dll
+2026-12-10 00:18:20 .....      1503600               dxil.dll
+2026-12-10 00:18:20 .....      3058176               ffmpeg.dll
+2026-12-10 00:18:20 .....     10467680               icudtl.dat
+2026-12-10 00:18:20 .....       504320               libEGL.dll
+2026-12-10 00:18:20 .....      8398848               libGLESv2.dll
+2026-12-10 00:18:20 .....      6301277               resources.pak
+2026-12-10 00:18:20 .....       403834               snapshot_blob.bin
+2026-12-10 00:18:20 .....       776865               v8_context_snapshot.bin
+2026-12-10 00:18:20 .....      5640192               vk_swiftshader.dll
+2026-12-10 00:18:20 .....          106               vk_swiftshader_icd.json
+2026-12-10 00:18:18 .....       944128               vulkan-1.dll
+2026-12-10 00:18:20 .....       581663               locales/af.pak
+2026-12-10 00:18:20 .....       943438               locales/am.pak
+2026-12-10 00:18:20 .....      1041368               locales/ar.pak
+2026-12-10 00:18:18 .....      1076101               locales/bg.pak
+2026-12-10 00:18:20 .....      1388484               locales/bn.pak
+2026-12-10 00:18:20 .....       655698               locales/ca.pak
+2026-12-10 00:18:20 .....       679853               locales/cs.pak
+2026-12-10 00:18:20 .....       612505               locales/da.pak
+2026-12-10 00:18:20 .....       656128               locales/de.pak
+2026-12-10 00:18:18 .....      1183448               locales/el.pak
+2026-12-10 00:18:20 .....       530862               locales/en-GB.pak
+2026-12-10 00:18:20 .....       537011               locales/en-US.pak
+2026-12-10 00:18:20 .....       646211               locales/es-419.pak
+2026-12-10 00:18:20 .....       643823               locales/es.pak
+2026-12-10 00:18:18 .....       587467               locales/et.pak
+2026-12-10 00:18:20 .....       969338               locales/fa.pak
+2026-12-10 00:18:20 .....       598290               locales/fi.pak
+2026-12-10 00:18:20 .....       678665               locales/fil.pak
+2026-12-10 00:18:20 .....       698781               locales/fr.pak
+2026-12-10 00:18:20 .....      1370481               locales/gu.pak
+2026-12-10 00:18:20 .....       849479               locales/he.pak
+2026-12-10 00:18:20 .....      1449271               locales/hi.pak
+2026-12-10 00:18:20 .....       654778               locales/hr.pak
+2026-12-10 00:18:20 .....       701137               locales/hu.pak
+2026-12-10 00:18:20 .....       579373               locales/id.pak
+2026-12-10 00:18:18 .....       634809               locales/it.pak
+2026-12-10 00:18:20 .....       772317               locales/ja.pak
+2026-12-10 00:18:20 .....      1569200               locales/kn.pak
+2026-12-10 00:18:18 .....       655475               locales/ko.pak
+2026-12-10 00:18:20 .....       711093               locales/lt.pak
+2026-12-10 00:18:20 .....       708778               locales/lv.pak
+2026-12-10 00:18:20 .....      1620930               locales/ml.pak
+2026-12-10 00:18:20 .....      1341039               locales/mr.pak
+2026-12-10 00:18:20 .....       609653               locales/ms.pak
+2026-12-10 00:18:20 .....       586053               locales/nb.pak
+2026-12-10 00:18:18 .....       609214               locales/nl.pak
+2026-12-10 00:18:20 .....       679487               locales/pl.pak
+2026-12-10 00:18:20 .....       636897               locales/pt-BR.pak
+2026-12-10 00:18:20 .....       640581               locales/pt-PT.pak
+2026-12-10 00:18:20 .....       664148               locales/ro.pak
+2026-12-10 00:18:20 .....      1099996               locales/ru.pak
+2026-12-10 00:18:20 .....       691249               locales/sk.pak
+2026-12-10 00:18:18 .....       662044               locales/sl.pak
+2026-12-10 00:18:20 .....      1017233               locales/sr.pak
+2026-12-10 00:18:20 .....       591886               locales/sv.pak
+2026-12-10 00:18:20 .....       625420               locales/sw.pak
+2026-12-10 00:18:20 .....      1611807               locales/ta.pak
+2026-12-10 00:18:20 .....      1491526               locales/te.pak
+2026-12-10 00:18:20 .....      1252346               locales/th.pak
+2026-12-10 00:18:18 .....       636750               locales/tr.pak
+2026-12-10 00:18:18 .....      1105947               locales/uk.pak
+2026-12-10 00:18:20 .....       956225               locales/ur.pak
+2026-12-10 00:18:20 .....       755382               locales/vi.pak
+2026-12-10 00:18:20 .....       541891               locales/zh-CN.pak
+2026-12-10 00:18:20 .....       535934               locales/zh-TW.pak
+2026-12-10 00:18:50 .....                            resources/app.asar
+------------------- ----- ------------ ------------  ------------------------
+2026-12-10 00:19:00          341512073    154795938  77 files

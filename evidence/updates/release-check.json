@@ -1,0 +1,21 @@
+{
+  "installerBytes": 155560437,
+  "installerSha512": "26db741fd370ba6ba8d58adc78b52d27438a783a44c6685009e97d15bd1a89a79978727d3cac6b0bdeab3e5ccf9bfbf3b90918c745bdbcd4ed809dc30933b959",
+  "resources/app.asar": {
+    "payloadMatches": true,
+    "bytes": 47876541,
+    "sha256": "8992d182a3b1aaba09ffc704fd6157c9bda9bfbacc84f0ffc5d1ff106c1404ff"
+  },
+  "resources/app-update.yml": {
+    "payloadMatches": true,
+    "bytes": 100,
+    "sha256": "1f9880745cf13c2d3acd3ac3d83ff9fb6446a218ceea03875222503b7edbfbce"
+  },
+  "Jazb.exe": {
+    "payloadMatches": true,
+    "bytes": 210897920,
+    "sha256": "c5f71d7c0ccdad349bb17348a28386733d7a2784f4c413d92b82a41160247803"
+  },
+  "blockmapVersion": "2",
+  "portableIntegrity": "passed; matches final application"
+}

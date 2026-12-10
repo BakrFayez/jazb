@@ -1,0 +1,31 @@
+# Node / Electron
+node_modules/
+dist/
+dist-electron/
+release/
+.cache/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.log
+npm-debug.log*
+
+# Local secrets and app state
+.env
+.env.*
+!.env.example
+state.json
+state.json.tmp
+cookies.txt
+*.part
+
+# Windows / editors
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+.vscode/
+.idea/
+.DS_Store

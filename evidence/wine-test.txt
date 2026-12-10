@@ -1,0 +1,2 @@
+/usr/bin/wine: 40: exec: /usr/lib/wine/wine: Exec format error
+Wine exit code: 126
