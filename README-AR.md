@@ -1,6 +1,6 @@
 # جَذب Jazb
 
-[English](README.md) · [الموقع](https://jazb-desktop-3p7tz4rsg08007cfny9hkg0g000000000000008.salix-sites.comma.surf/)
+[English](README.md) · [الموقع](https://bakrfayez.github.io/jazb/)
 
 ![واجهة جذب](assets/readme-header.png)
 

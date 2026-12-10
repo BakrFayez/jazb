@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جَذب — رابط واحد… والباقي علينا</title>
+<meta name="description" content="جَذب: تطبيق ويندوز مفتوح المصدر لتحميل الفيديو والصوت والقوائم، بواجهة عربية وإنجليزية. حمّل فقط محتوى تملك حق تحميله.">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#12181f; --panel-2:#171e27; --line:#223041;
+    --text:#edf2f7; --muted:#9fb0c3; --gold:#e3a82b; --gold-dark:#b9821c;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.75}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Header */
+  header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;gap:14px;height:64px}
+  .nav img{width:34px;height:34px}
+  .brand{font-size:22px;font-weight:800}
+  .nav .links{margin-inline-start:auto;display:flex;gap:22px;align-items:center;font-size:15px}
+  .nav .links a{text-decoration:none;color:var(--muted)}
+  .nav .links a:hover{color:var(--text)}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 22px;font-size:16px;border:1px solid var(--line);background:var(--panel-2);color:var(--text)}
+  .btn:hover{border-color:var(--muted)}
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:#191203}
+  .btn-gold:hover{background:var(--gold-dark);border-color:var(--gold-dark);color:#191203}
+  .btn-sm{padding:7px 16px;font-size:14px}
+  /* Hero */
+  .hero{text-align:center;padding:72px 0 56px}
+  .hero img{width:132px;height:132px}
+  .hero h1{font-size:44px;font-weight:800;margin-top:18px;line-height:1.35}
+  .hero h1 .gold{color:var(--gold)}
+  .hero p{color:var(--muted);font-size:19px;max-width:640px;margin:14px auto 0}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .hero .meta{margin-top:16px;color:var(--muted);font-size:14px}
+  .facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .facts span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 16px;font-size:14px;color:var(--muted)}
+  /* Sections */
+  section{padding:52px 0}
+  section h2{font-size:28px;font-weight:800;margin-bottom:8px}
+  section .sub{color:var(--muted);margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{font-size:18px;font-weight:700;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .tag{color:var(--gold);font-weight:800;font-size:14px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#191203;font-size:17px;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:15px}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .shots figure{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .shots img{width:100%;display:block}
+  .shots figcaption{padding:10px 16px;color:var(--muted);font-size:14px}
+  /* Download */
+  .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .dl{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .dl h3{font-size:20px;font-weight:800}
+  .dl p{color:var(--muted);font-size:15px;margin:8px 0 18px}
+  .dl .size{color:var(--muted);font-size:13px;margin-top:10px}
+  .note{border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;color:var(--muted);font-size:15px;background:var(--panel)}
+  .note strong{color:var(--text)}
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+  footer .row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--text)}
+  footer .end{margin-inline-start:auto}
+  @media (max-width:640px){
+    .hero h1{font-size:32px}
+    .nav .links a:not(.btn){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png" alt="أيقونة جَذب">
+    <span class="brand">جَذب</span>
+    <nav class="links">
+      <a href="#features">الميزات</a>
+      <a href="#shots">لقطات</a>
+      <a href="https://github.com/BakrFayez/jazb">GitHub</a>
+      <a class="btn btn-gold btn-sm" href="#download">تحميل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png" alt="جَذب">
+  <h1>رابط واحد… <span class="gold">والباقي علينا</span></h1>
+  <p>تطبيق ويندوز لتحميل الفيديو والصوت والقوائم، بواجهة عربية وإنجليزية. الصق الرابط، اختر الجودة، واترك الباقي لجَذب.</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.exe">تحميل المثبّت — Windows</a>
+    <a class="btn" href="https://github.com/BakrFayez/jazb/releases/latest">كل الإصدارات</a>
+  </div>
+  <div class="meta">الإصدار الحالي 1.0.1 · Windows 10/11 (x64) · مجاني ومفتوح المصدر</div>
+  <div class="facts">
+    <span>بدون إعلانات</span>
+    <span>بدون حسابات</span>
+    <span>ملفاتك على جهازك فقط</span>
+    <span>تحديثات تلقائية لنسخة المثبّت</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>كل ما تحتاجه. ولا شيء يعطّلك.</h2>
+    <p class="sub">صُمّم جَذب ليختصر الطريق بينك وبين محتواك المفضل.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">صيغ</span><h3>فيديو وصوت بجودة المصدر</h3><p>MP4 وMKV وWEBM للفيديو، وMP3 وM4A وWAV وFLAC للصوت. الجودة المتاحة يحددها المصدر نفسه.</p></div>
+      <div class="card"><span class="tag">قوائم</span><h3>قوائم حتى 100 عنصر</h3><p>اختر عناصر بعينها أو نطاقًا، عاين أسماء الملفات قبل التحميل، وعدّل الترتيب كما يناسبك.</p></div>
+      <div class="card"><span class="tag">تحميل</span><h3>حتى 5 مهام في وقت واحد</h3><p>إيقاف واستئناف في أي لحظة، واستيراد حتى 100 رابط من ملف TXT، وتحويل ملفات محلية بـ FFmpeg.</p></div>
+      <div class="card"><span class="tag">سجل</span><h3>سجل قابل للبحث والتصدير</h3><p>كل تحميلاتك محفوظة محليًا مع بحث فوري وتصدير JSON وCSV.</p></div>
+      <div class="card"><span class="tag">واجهة</span><h3>عربي وإنجليزي، داكن وفاتح</h3><p>واجهة RTL عربية كاملة وLTR إنجليزية، بخطي Cairo وInter المدمجين دون أي CDN.</p></div>
+      <div class="card"><span class="tag">تحديث</span><h3>يحدّث نفسه بنفسه</h3><p>نسخة المثبّت تفحص التحديثات عند التشغيل وكل 6 ساعات — ولا تنزيل ولا تثبيت دون موافقتك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ثلاث خطوات. وصار عندك.</h2>
+    <p class="sub">لا تحتاج إلى شرح طويل.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><p>الصق الرابط أو اسحبه إلى النافذة — يعمل الاختصار Ctrl+V أيضًا.</p></div>
+      <div class="step"><b>2</b><p>راجع المعاينة واختر الجودة والصيغة والعناصر ومجلد الحفظ.</p></div>
+      <div class="step"><b>3</b><p>ابدأ التحميل وتابع التقدم، وافتح الملف أو مجلده عند الاكتمال.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>من داخل جَذب</h2>
+    <p class="sub">لقطات حقيقية من التطبيق.</p>
+    <div class="shots">
+      <figure><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-01-home.png" alt="الشاشة الرئيسية" loading="lazy"><figcaption>الرئيسية</figcaption></figure>
+      <figure><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-02-downloading.png" alt="تحميل جارٍ" loading="lazy"><figcaption>تحميل فعلي وتقدم المهمة</figcaption></figure>
+      <figure><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-03-playlist.png" alt="اختيار عناصر قائمة" loading="lazy"><figcaption>اختيار عناصر الدفعة</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>التحميل</h2>
+    <p class="sub">الإصدار 1.0.1 — اختر ما يناسبك.</p>
+    <div class="dl-grid">
+      <div class="dl">
+        <h3>المثبّت</h3>
+        <p>تثبيت قياسي على Windows 10/11 (x64) مع تحديثات تلقائية داخل التطبيق. هذه هي النسخة الموصى بها.</p>
+        <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.exe">Jazb-1.0.1-x64.exe</a>
+        <div class="size">‏155,547,919 بايت (نحو 148 MB)</div>
+      </div>
+      <div class="dl">
+        <h3>الحزمة المحمولة</h3>
+        <p>بدون تثبيت: فك الضغط وشغّل Jazb.exe مباشرة. لا تتحدث تلقائيًا؛ حدّثها يدويًا من صفحة الإصدارات.</p>
+        <a class="btn" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64-portable.zip">Jazb-1.0.1-x64-portable.zip</a>
+        <div class="size">‏155,675,348 بايت (نحو 148 MB)</div>
+      </div>
+    </div>
+    <p style="margin-top:18px" class="note"><strong>التحقق:</strong> قارن بصمة SHA-256 للملف الذي حمّلته بملف <a href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a> المرفق بالإصدار. <strong>ملاحظة:</strong> المثبّت غير موقّع رقميًا، وقد يعرض Windows SmartScreen تحذيرًا عند أول تشغيل — بعد التأكد من المصدر والبصمة، اختر «مزيد من المعلومات» ثم «تشغيل على أي حال». حمّل فقط محتوى تملك حق تحميله؛ جَذب لا يتجاوز DRM.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>خصوصيتك، من الأساس</h2>
+    <p class="sub" style="margin-bottom:0">لا حسابات، لا رفع إلى سحابة، ولا وسيط بينك وبين ملفاتك. الإعدادات والطابور والسجل تُحفظ على جهازك، والتحميل مباشرة من المصدر إلى المجلد الذي تختاره.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <a href="https://github.com/BakrFayez/jazb">المستودع على GitHub</a>
+    <a href="https://github.com/BakrFayez/jazb/releases">الإصدارات</a>
+    <a href="https://github.com/BakrFayez/jazb/issues">الإبلاغ عن مشكلة</a>
+    <span class="end">جَذب · برنامج مفتوح المصدر بترخيص MIT</span>
+  </div>
+</footer>
+
+</body>
+</html>

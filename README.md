@@ -6,7 +6,7 @@
 
 One link. We take care of the rest.
 
-[العربية](README-AR.md) · [Website](https://jazb-desktop-3p7tz4rsg08007cfny9hkg0g000000000000008.salix-sites.comma.surf/)
+[العربية](README-AR.md) · [Website](https://bakrfayez.github.io/jazb/)
 
 ![Windows 10/11](assets/badge-windows.svg) ![Electron](assets/badge-electron.svg) ![MIT](assets/badge-license.svg) ![Version 1.0.0](assets/badge-version.svg)
 
