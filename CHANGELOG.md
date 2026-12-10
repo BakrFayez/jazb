@@ -2,6 +2,14 @@
 
 All notable changes to Jazb are documented here, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-10
+
+Maintenance release — dependency and security updates only; no feature changes.
+
+- Electron 39.2.7 → 39.8.10 (latest patch of the 39 line).
+- electron-builder 26.0.12 → 26.18.0; Vite 7.2.2 → 7.3.8; Playwright 1.57.0 → 1.65.2 (build/test tooling).
+- Runtime dependencies unchanged; production audit remains clean.
+
 ## [1.0.0] - 2026-12-10
 
 First public release.
