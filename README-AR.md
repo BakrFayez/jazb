@@ -47,10 +47,6 @@ DISPLAY=:99 node scripts/product-check.cjs
 
 **حمّل فقط محتوى تملك حق تحميله. لا يتجاوز جَذب DRM.** yt-dlp (Unlicense)، Electron/React (MIT)، Cairo وInter (SIL OFL). FFmpeg من https://github.com/yt-dlp/FFmpeg-Builds وقد يتضمن GPL؛ راجع المصدر وتراخيصه هناك. شعار GitHub الرسمي من Primer Octicons، يستخدم للإشارة إلى رابط المطور.
 
-## المطور
-[![GitHub](public/assets/brand/github-light-24.png) بكر فايز](https://github.com/BakrFayez)  
-تم التطوير بواسطة بكر فايز  
-[Bakr Fayez · github.com/BakrFayez](https://github.com/BakrFayez)
 
 ## تحديث البرنامج الداخلي
 

@@ -95,10 +95,6 @@ npm run dist:win
 ## شكر
 بُني باستخدام [Electron](https://www.electronjs.org/)، React، TypeScript وVite، ومحرك [yt-dlp](https://github.com/yt-dlp/yt-dlp) و[FFmpeg](https://ffmpeg.org/). الخطوط Cairo وInter (SIL OFL)، وأيقونة GitHub من Primer Octicons (MIT). رخص المكونات مستقلة؛ قد تتضمن بنية FFmpeg مكونات GPL، فراجع ترخيص البنية قبل إعادة توزيعها. ترخيص شيفرة جذب: [MIT](LICENSE).
 
-## المطور
-**تم التطوير بواسطة بكر فايز**  
-[![GitHub](assets/github.png) Bakr Fayez · BakrFayez](https://github.com/BakrFayez)
-
 </div>
 
 ---
@@ -138,5 +134,3 @@ Check connectivity, permissions, disk space and engine setup. Resume restored pa
 ### Thanks
 Electron, React, TypeScript, Vite, yt-dlp, FFmpeg, Cairo, Inter and Primer Octicons. Third-party licenses apply independently; Jazb uses [MIT](LICENSE).
 
-### Developer
-[![GitHub](assets/github.png) Developed by Bakr Fayez](https://github.com/BakrFayez)
