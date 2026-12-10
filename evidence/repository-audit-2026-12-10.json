@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-10",
+  "sourceCommit": "52d5949452b3c802ae0f41cb213d6e27f8df0fd1",
+  "trackedFiles": 273,
+  "node": "v24.22.1",
+  "npm": "11.19.0",
+  "build": "npm ci and npm run build passed (Linux)",
+  "assets": [
+    {
+      "name": "Jazb-1.0.0-x64-portable.zip",
+      "bytes": 164359913,
+      "sha256": "ce38229ed2dbaf04110e5cab977983f7835f4cf0ece41289341bcfe21cb1e594"
+    },
+    {
+      "name": "Jazb-1.0.0-x64.exe",
+      "bytes": 155560437,
+      "sha256": "9a6ebe71901a5bb4d04aa3a56a4b90441dfc44ab62323b974d87220fa28afe3f",
+      "sha512Base64": "Jtt0H9Nwumuo1YrceLUtJ0OKeDpExmhQCel9Fb0aiaeZeHJ9PKxrC96rPlzPm/vzuQkYx0W9vNTtgJ3DCTO5WQ=="
+    },
+    {
+      "name": "Jazb-1.0.0-x64.exe.blockmap",
+      "bytes": 162993,
+      "sha256": "cf4b316278c7ca6355d5817786a0c516d4ce50b31286110ca651a49adc188c8c"
+    },
+    {
+      "name": "latest.yml",
+      "bytes": 347,
+      "sha256": "a6a3dd84904e85a1fab63ef5db2dd4ed8f136783e2f8c38e862131090694fb86"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 350,
+      "sha256": "435fd3bdfe0bbb64185d1f710acc4ed03c9bb7be2c3e5a7f5a0bb784a6647d38"
+    }
+  ],
+  "blockmap": {
+    "matchesRecomputedMap": true,
+    "chunks": 7413,
+    "coveredBytes": 155560437
+  },
+  "embeddedUpdateConfig": {
+    "provider": "github",
+    "owner": "BakrFayez",
+    "repo": "jazb"
+  },
+  "portable": {
+    "zipCrcCheck": "passed",
+    "files": 76,
+    "allFilesMatchInstaller": true,
+    "windowsExecutionTested": false
+  },
+  "secretScan": {
+    "scope": "273 tracked files, GitHub/AWS/Slack token signatures and private-key headers; secret filenames inspected",
+    "matches": 0,
+    "historyScanned": false
+  },
+  "links": [
+    {
+      "url": "https://github.com/BakrFayez/jazb/issues",
+      "status": 200,
+      "final": "https://github.com/BakrFayez/jazb/issues"
+    },
+    {
+      "url": "https://github.com/BakrFayez/jazb/releases/latest",
+      "status": 200,
+      "final": "https://github.com/BakrFayez/jazb/releases/tag/v1.0.0"
+    },
+    {
+      "url": "https://github.com/BakrFayez/jazb/releases/tag/v1.0.0",
+      "status": 200,
+      "final": "https://github.com/BakrFayez/jazb/releases/tag/v1.0.0"
+    },
+    {
+      "url": "https://github.com/yt-dlp/FFmpeg-Builds",
+      "status": 200,
+      "final": "https://github.com/yt-dlp/FFmpeg-Builds"
+    },
+    {
+      "url": "https://jazb-desktop-3p7tz4rsg08007cfny9hkg0g000000000000008.salix-sites.comma.surf/",
+      "status": 200,
+      "verification": "curl -L -A Jazb-audit GET returned 200; default urllib request returned 403"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/LICENSE",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/LICENSE"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/README-AR.md",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/README-AR.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/README.md",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/README.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/UPDATE-AR.md",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/UPDATE-AR.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-electron.svg",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-electron.svg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-license.svg",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-license.svg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-version.svg",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-version.svg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-windows.svg",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/badge-windows.svg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/github.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/github.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/hero.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/hero.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-1024.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-1024.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon.ico",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon.ico"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/readme-header.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/readme-header.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-01-home.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-01-home.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-02-downloading.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-02-downloading.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-03-playlist.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-03-playlist.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-04-history.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-04-history.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-05-settings.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-05-settings.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-06-light.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-06-light.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-07-english.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-07-english.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-08-about.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-08-about.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-09-success.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-09-success.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/social-preview.png",
+      "status": 200,
+      "final": "https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/social-preview.png"
+    }
+  ],
+  "github": {
+    "description": "present and accurate",
+    "topics": 15,
+    "licenseApi": null,
+    "licenseFile": "MIT, Copyright 2026 Bakr Fayez (Arabic/English)",
+    "socialImage": "default opengraph.githubassets.com image; assets/social-preview.png available",
+    "homepage": "GitHub Releases; PATCH denied with HTTP 403 by sandbox GitHub proxy",
+    "workflows": 0
+  },
+  "npmAudit": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 10,
+      "high": 13,
+      "critical": 1,
+      "total": 24
+    },
+    "packages": [
+      {
+        "name": "@electron/asar",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "@electron/node-gyp",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "@electron/rebuild",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "@electron/universal",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "@npmcli/move-file",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "app-builder-lib",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "builder-util",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "builder-util-runtime",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "cacache",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "config-file-ts",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "dmg-builder",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "electron",
+        "severity": "high",
+        "direct": true,
+        "fixAvailable": {
+          "name": "electron",
+          "version": "39.8.10",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "electron-builder",
+        "severity": "high",
+        "direct": true,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "electron-builder-squirrel-windows",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "electron-publish",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "electron-winstaller",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "extract-zip",
+        "severity": "high",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron",
+          "version": "39.8.10",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "glob",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "make-fetch-happen",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "minimatch",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "rimraf",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "tar",
+        "severity": "critical",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "temp",
+        "severity": "moderate",
+        "direct": false,
+        "fixAvailable": {
+          "name": "electron-builder",
+          "version": "26.18.0",
+          "isSemVerMajor": false
+        }
+      },
+      {
+        "name": "vite",
+        "severity": "high",
+        "direct": true,
+        "fixAvailable": {
+          "name": "vite",
+          "version": "7.3.8",
+          "isSemVerMajor": false
+        }
+      }
+    ]
+  },
+  "npmAuditOmitDev": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "packages": []
+  }
+}
