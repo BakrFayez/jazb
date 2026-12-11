@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import ar from './locales/ar.json';import en from './locales/en.json';
-export function useUpdates(){const[state,set]=useState<any>({status:'idle',currentVersion:'1.0.1'});useEffect(()=>{window.jazb.call('updateState').then(set);return window.jazb.on('update-state',set);},[]);return state;}
+export function useUpdates(){const[state,set]=useState<any>({status:'idle',currentVersion:'1.0.2'});useEffect(()=>{window.jazb.call('updateState').then(set);return window.jazb.on('update-state',set);},[]);return state;}
 export function UpdateUI({state,language,mode='banner'}:{state:any;language:string;mode?:string}){
  const strings:any=language==='en'?en:ar;const t=(key:string)=>strings['update_'+key];
  const [failure,setFailure]=useState('');const [owner,setOwner]=useState('');const[repo,setRepo]=useState('');

@@ -4,7 +4,11 @@ All notable changes to Jazb are documented here, following [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-11
+
 - Fixed engine provisioning on macOS: the macOS yt-dlp build is now downloaded on macOS instead of the Linux build, and FFmpeg/FFprobe are also located in `/usr/local/bin` and `/opt/homebrew/bin` (Homebrew paths).
+- Fixed first-run engine preparation on macOS and Linux: when FFmpeg/FFprobe are not installed on the system, static builds are downloaded automatically instead of engine preparation failing; the downloaded yt-dlp is made executable immediately after download, so a later failure can no longer leave it unusable.
+- Fixed in-app updates to use the updater for each platform (NSIS on Windows, AppImage on Linux, the macOS updater on macOS) instead of the Windows updater on all platforms.
 
 ## [1.0.1] - 2026-12-10
 

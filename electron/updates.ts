@@ -1,5 +1,5 @@
 import {app,BrowserWindow,dialog,shell} from 'electron';
-import {NsisUpdater} from 'electron-updater';
+import {AppImageUpdater,MacUpdater,NsisUpdater} from 'electron-updater';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -10,7 +10,7 @@ export function createUpdates(window:()=>BrowserWindow, active:()=>boolean, befo
   const logPath=path.join(app.getPath('userData'),'updates.log');
   let config={owner:'BakrFayez',repo:'jazb'};
   for(const file of [configPath,overridePath])try{config=validate(JSON.parse(fs.readFileSync(file,'utf8')));}catch{}
-  const updater=new NsisUpdater();
+  const updater=process.platform==='darwin'?new MacUpdater():process.platform==='linux'?new AppImageUpdater():new NsisUpdater();
   // Override the library's generated staging identifier with an empty header.
   updater.requestHeaders={'x-user-staging-id':''};
   updater.autoDownload=false;
