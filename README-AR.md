@@ -6,10 +6,10 @@
 
 ## التحميل
 
-جَذب 1.0.2 لسطح المكتب متاح لويندوز ولينكس وماك، وجَذب للأندرويد يبدأ من 1.0. كل النسخ على [GitHub Releases](https://github.com/BakrFayez/jazb/releases). تحقّق من SHA-256 باستخدام `SHA256SUMS.txt` المرفق بكل إصدار.
+جَذب 1.0.2 لسطح المكتب متاح لويندوز ولينكس وماك، وجَذب للأندرويد على الإصدار 1.1. كل النسخ على [GitHub Releases](https://github.com/BakrFayez/jazb/releases). تحقّق من SHA-256 باستخدام `SHA256SUMS.txt` المرفق بكل إصدار.
 
 - **ويندوز 10/11 (x64):** [المثبّت](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64.exe) مع تحديثات داخل التطبيق، أو [الحزمة المحمولة](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64-portable.zip) دون تثبيت.
-- **أندرويد:** [ملف APK](https://github.com/BakrFayez/jazb/releases/download/android-v1.0/Jazb-Android-v1.0.apk) — يتطلب أندرويد 8.0 أو أحدث. تحديثات التطبيق تصل عبر قناة الإصدارات نفسها وتكون إجبارية عند نشرها.
+- **أندرويد:** [ملف APK](https://github.com/BakrFayez/jazb/releases/download/android-v1.1/Jazb-Android-v1.1.apk) — يتطلب أندرويد 8.0 أو أحدث. تحديثات التطبيق تصل عبر قناة الإصدارات نفسها وتكون إجبارية عند نشرها.
 - **لينكس:** [AppImage](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x86_64.AppImage) يعمل دون تثبيت، و[حزمة .deb](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-amd64.deb) لديبيان/أوبونتو، و[tar.gz](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64.tar.gz).
 - **ماك:** [Apple Silicon](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-arm64.zip) و[Intel](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64.zip) — نسخ غير موقعة؛ عند أول تشغيل اضغط بالزر الأيمن على التطبيق واختر «فتح».
 

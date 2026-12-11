@@ -32,14 +32,14 @@ Paste a link, select quality/format and destination, then download. The first la
 
 ## Download
 
-Desktop 1.0.2 covers Windows, Linux and macOS; Jazb for Android starts at 1.0. All builds are published on [GitHub Releases](https://github.com/BakrFayez/jazb/releases). Verify downloads against the SHA256SUMS file attached to each release.
+Desktop 1.0.2 covers Windows, Linux and macOS; Jazb for Android is at 1.1. All builds are published on [GitHub Releases](https://github.com/BakrFayez/jazb/releases). Verify downloads against the SHA256SUMS file attached to each release.
 
 ### Windows 10/11 (x64)
 - [Installer](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64.exe) — standard install, with in-app automatic updates.
 - [Portable ZIP](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64-portable.zip) — extract and run `Jazb.exe`; updated manually.
 
 ### Android
-- [APK](https://github.com/BakrFayez/jazb/releases/download/android-v1.0/Jazb-Android-v1.0.apk) — requires Android 8.0 or later. App updates are delivered through this release channel and are required when published.
+- [APK](https://github.com/BakrFayez/jazb/releases/download/android-v1.1/Jazb-Android-v1.1.apk) — requires Android 8.0 or later. App updates are delivered through this release channel and are required when published.
 
 ### Linux
 - [AppImage](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x86_64.AppImage) — runs without installation.
