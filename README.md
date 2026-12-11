@@ -50,7 +50,7 @@ Desktop 1.0.2 covers Windows, Linux and macOS; Jazb for Android starts at 1.0. A
 - [Apple Silicon](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-arm64.zip) · [Intel](https://github.com/BakrFayez/jazb/releases/download/v1.0.2/Jazb-1.0.2-x64.zip) — unsigned builds; on first launch, right-click the app and choose Open.
 
 ## Build from source
-Requires Node.js 22.12+ and npm. From the repository root, run `npm ci`, `npm run build`, then `npm start`. On Windows, `npm run dist:win` creates artifacts in `release/`. Commands match package.json. The source build was verified (`npm ci` + `npm run build`) while preparing this repository; the published Windows installer is the developer's build, hash-verified (SHA-512) against latest.yml. No Windows installation test was run in this round.
+Requires Node.js 22.12+ and npm. From the repository root, run `npm ci`, `npm run build`, then `npm start`. On Windows, `npm run dist:win` creates artifacts in `release/`. Commands match package.json. The source build was verified (`npm ci` + `npm run build`) while preparing this repository; the published Windows installer is the developer's build, hash-verified (SHA-512) against latest.yml. Installation and the in-app update from an older installed version were verified on a real Windows machine on 2026-12-11, and the app runs well.
 
 ## Settings
 Use Ctrl+, for destination, quality, concurrency, theme, language and network preferences. Clipboard monitoring is optional and off by default.
