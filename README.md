@@ -8,7 +8,7 @@ One link. We take care of the rest.
 
 [العربية](README-AR.md) · [Website](https://bakrfayez.github.io/jazb/)
 
-![Windows 10/11](assets/badge-windows.svg) ![Electron](assets/badge-electron.svg) ![MIT](assets/badge-license.svg) ![Version 1.0.0](assets/badge-version.svg)
+![Windows 10/11](assets/badge-windows.svg) ![Electron](assets/badge-electron.svg) ![MIT](assets/badge-license.svg) ![Version 1.0.2](assets/badge-version.svg)
 
 ![Jazb](assets/readme-header.png)
 
@@ -59,7 +59,7 @@ Use Ctrl+, for destination, quality, concurrency, theme, language and network pr
 Settings and history stay local. Media sources and tool repositories receive necessary network requests. Cookies remain local; redact private links and logs before sharing.
 
 ## Limitations
-No DRM bypass or protected-content access. Download only authorized content. The unsigned release may trigger SmartScreen. Resume depends on the server. The app updates itself from GitHub Releases via electron-updater (checks on launch and every 6 hours; nothing downloads or installs without your approval; installer edition only — see [the update guide](UPDATE-AR.md)). Engine updates are separate.
+No DRM bypass or protected-content access. Download only authorized content. The unsigned release may trigger SmartScreen. Resume depends on the server. The app updates itself from GitHub Releases via electron-updater (checks on launch and every 6 hours; nothing downloads or installs without your approval). In-app installation covers the Windows installer and the Linux AppImage; the portable ZIP, .deb, tar.gz and the unsigned macOS builds are updated by downloading the new release — see [the update guide](UPDATE-AR.md). Engine updates are separate.
 
 ## Troubleshooting
 Check connectivity, permissions, disk space and engine setup. Resume restored paused jobs manually. Report reproducible issues without private data via [Issues](https://github.com/BakrFayez/jazb/issues).
