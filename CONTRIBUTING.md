@@ -28,4 +28,4 @@ npm run dist:win   # artifacts in release/
 
 ## Releases (maintainer)
 
-`npm run release` prepares a release; publish the installer, its `.blockmap` and `latest.yml` to GitHub Releases — the built-in updater requires them. Full procedure: `UPDATE-AR.md`.
+`npm run release` prepares a release; publish each platform’s artifacts with its `.blockmap` and channel file (`latest.yml`, `latest-linux.yml`, `latest-mac.yml`) to GitHub Releases — the built-in updater requires them. Android ships as its own `android-v<version>` release. Full procedure: `UPDATE-AR.md`.

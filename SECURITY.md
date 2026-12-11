@@ -11,7 +11,7 @@
 
 Do not open a public issue with exploit details, credentials, cookies, or private links. Use GitHub's private vulnerability reporting on this repository (Security → Report a vulnerability) if enabled; otherwise open an issue asking for a private contact channel, with no sensitive details, and the maintainer will follow up.
 
-In the private report include: affected version, Windows version, reproduction steps, and observed impact. Redact private links, cookies and logs.
+In the private report include: affected version, operating system and version, reproduction steps, and observed impact. Redact private links, cookies and logs.
 
 ## Notes
 
