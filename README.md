@@ -13,7 +13,7 @@ One link. We take care of the rest.
 ![Jazb](assets/readme-header.png)
 
 ## What is Jazb?
-An open-source Windows 10/11 x64 desktop downloader for video, audio and playlists, with Arabic RTL and English LTR interfaces. **One link. We take care of the rest.**
+An open-source video, audio and playlist downloader for Windows, Android, Linux and macOS, with Arabic RTL and English LTR interfaces. **One link. We take care of the rest.**
 
 ## Screenshots
 ![Home](assets/screenshot-01-home.png)
@@ -31,7 +31,23 @@ Video/audio formats, playlist selection, 1–5 concurrent downloads, resumable q
 Paste a link, select quality/format and destination, then download. The first launch needs internet to install yt-dlp, FFmpeg and FFprobe.
 
 ## Download
-Get `Jazb-1.0.0-x64.exe` to install, or extract `Jazb-1.0.0-x64-portable.zip` and run `Jazb.exe`. Download from [Releases](https://github.com/BakrFayez/jazb/releases/latest). Verify SHA-256 checksums against the SHA256SUMS file attached to the release. In-app automatic updates apply to the installer edition only; the portable ZIP is updated manually.
+
+Desktop 1.0.1 covers Windows, Linux and macOS; Jazb for Android starts at 1.0. All builds are published on [GitHub Releases](https://github.com/BakrFayez/jazb/releases). Verify downloads against the SHA256SUMS file attached to each release.
+
+### Windows 10/11 (x64)
+- [Installer](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.exe) — standard install, with in-app automatic updates.
+- [Portable ZIP](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64-portable.zip) — extract and run `Jazb.exe`; updated manually.
+
+### Android
+- [APK](https://github.com/BakrFayez/jazb/releases/download/android-v1.0/Jazb-Android-v1.0.apk) — requires Android 8.0 or later. App updates are delivered through this release channel and are required when published.
+
+### Linux
+- [AppImage](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x86_64.AppImage) — runs without installation.
+- [.deb](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-amd64.deb) — Debian/Ubuntu package.
+- [tar.gz](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.tar.gz) — plain archive.
+
+### macOS
+- [Apple Silicon](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-arm64.zip) · [Intel](https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.zip) — unsigned builds; on first launch, right-click the app and choose Open.
 
 ## Build from source
 Requires Node.js 22.12+ and npm. From the repository root, run `npm ci`, `npm run build`, then `npm start`. On Windows, `npm run dist:win` creates artifacts in `release/`. Commands match package.json. The source build was verified (`npm ci` + `npm run build`) while preparing this repository; the published Windows installer is the developer's build, hash-verified (SHA-512) against latest.yml. No Windows installation test was run in this round.
@@ -50,4 +66,3 @@ Check connectivity, permissions, disk space and engine setup. Resume restored pa
 
 ## Thanks
 Electron, React, TypeScript, Vite, yt-dlp, FFmpeg, Cairo, Inter and Primer Octicons. Third-party licenses apply independently; Jazb uses [MIT](LICENSE).
-

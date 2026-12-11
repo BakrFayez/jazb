@@ -2,6 +2,10 @@
 
 All notable changes to Jazb are documented here, following [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Fixed engine provisioning on macOS: the macOS yt-dlp build is now downloaded on macOS instead of the Linux build, and FFmpeg/FFprobe are also located in `/usr/local/bin` and `/opt/homebrew/bin` (Homebrew paths).
+
 ## [1.0.1] - 2026-12-10
 
 Maintenance release — dependency and security updates only; no feature changes.

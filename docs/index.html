@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جَذب — رابط واحد… والباقي علينا</title>
-<meta name="description" content="جَذب: تطبيق ويندوز مفتوح المصدر لتحميل الفيديو والصوت والقوائم. الصق الرابط، اختر الجودة، وخلاص.">
+<meta name="description" content="جَذب: تطبيق مفتوح المصدر لتحميل الفيديو والصوت والقوائم — لويندوز وأندرويد ولينكس وماك. الصق الرابط، اختر الجودة، وخلاص.">
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,7 @@
   .ticket h3 svg{color:var(--gold)}
   .ticket p{color:var(--muted);font-size:15px;margin:8px 0 18px;min-height:56px}
   .ticket .size{color:var(--muted);font-size:13px;margin-top:11px;font-variant-numeric:tabular-nums}
+  .ticket .alt{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
   .ticket .stub{border-inline-start:2px dashed #3a3a32;display:flex;align-items:center;justify-content:center;background:var(--panel2)}
   .ticket .stub span{writing-mode:vertical-rl;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:3px;font-size:13px;color:var(--gold)}
   .ticket.gold-t{border-color:var(--gold-deep)}
@@ -219,16 +220,16 @@
 <div class="wrap hero">
   <div class="hero-grid">
     <div class="rv in">
-      <span class="kicker"><i></i><span data-en="A small Windows app with one job">تطبيق ويندوز صغير، شغلته واحدة</span></span>
+      <span class="kicker"><i></i><span data-en="A small app with one job">تطبيق صغير، شغلته واحدة</span></span>
       <h1><span data-en="One link.">رابط واحد…</span><br><span class="u"><span data-en="We handle the rest.">والباقي علينا</span><svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 9 C60 3, 140 3, 197 8" fill="none" stroke="#e3a82b" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
       <p class="lead" data-en="Found a video worth keeping? Paste its link into Jazb, pick a quality, and you're done. No accounts, no ads — and your files never leave your machine.">لقيت فيديو عايز تحتفظ بيه؟ الصق رابطه في جَذب، اختر الجودة، وخلاص. من غير حسابات، ومن غير إعلانات، ومن غير ما ملفاتك تطلع برّه جهازك.</p>
       <div class="cta">
-        <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.exe"><svg width="17" height="17"><use href="#i-dl"/></svg><span data-en="Download Jazb">حمّل جَذب</span></a>
+        <a class="btn btn-gold" href="#download"><svg width="17" height="17"><use href="#i-dl"/></svg><span data-en="Download Jazb">حمّل جَذب</span></a>
         <a class="btn btn-ghost" href="https://github.com/BakrFayez/jazb"><svg width="17" height="17"><use href="#i-gh"/></svg><span data-en="Source on GitHub">الكود على GitHub</span></a>
       </div>
       <div class="meta">
         <span><b data-en="Version 1.0.1">الإصدار 1.0.1</b></span><span>·</span>
-        <span data-en="Windows 10 & 11 (64-bit)">ويندوز 10 و11 (x64)</span><span>·</span>
+        <span data-en="Windows · Android · Linux · macOS">ويندوز · أندرويد · لينكس · ماك</span><span>·</span>
         <span data-en="Free & open source">مجاني ومفتوح المصدر</span>
       </div>
     </div>
@@ -328,25 +329,46 @@
 <section id="download">
   <div class="wrap">
     <div class="sec-head rv"><span class="no">04</span><h2 data-en="Get it">التحميل</h2></div>
-    <p class="sec-sub rv" data-en="Version 1.0.1. Two ways in — pick the one that suits you.">الإصدار 1.0.1. طريقتان — اختر اللي تناسبك.</p>
+    <p class="sec-sub rv" data-en="The same app and the same look, on whichever system you use. Desktop is at 1.0.1; Android starts at 1.0.">نفس التطبيق ونفس الشكل، على النظام اللي بتستخدمه. سطح المكتب على الإصدار 1.0.1، والأندرويد بيبدأ من 1.0.</p>
     <div class="tickets">
       <div class="ticket gold-t rv">
         <div class="main">
-          <h3><svg width="20" height="20"><use href="#i-dl"/></svg><span data-en="Installer">المثبّت</span></h3>
-          <p data-en="The regular Windows install, with automatic updates inside the app. This is the one most people want.">تثبيت ويندوز العادي، وبيحدّث نفسه من جوه التطبيق. دي النسخة اللي أغلب الناس هتختارها.</p>
+          <h3><svg width="20" height="20"><use href="#i-dl"/></svg><span data-en="Windows">ويندوز</span></h3>
+          <p data-en="The installer is the usual pick, and updates reach it from inside the app. Prefer no install at all? The portable ZIP just runs.">المثبّت هو الاختيار المعتاد، والتحديثات بتوصله من جوه التطبيق. ولو مش عايز تثبيت أصلًا، الحزمة المحمولة بتشتغل على طول.</p>
           <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.exe"><svg width="16" height="16"><use href="#i-dl"/></svg>Jazb-1.0.1-x64.exe</a>
-          <div class="size">155,547,919 <span data-en="bytes (about 148 MB)">بايت (نحو 148 MB)</span></div>
+          <div class="alt"><a class="btn btn-ghost btn-sm" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64-portable.zip"><svg width="14" height="14"><use href="#i-box"/></svg><span data-en="Portable ZIP">الحزمة المحمولة ZIP</span></a></div>
+          <div class="size"><span data-en="Installer 155,547,919 bytes (about 148 MB) · Portable 155,675,348 bytes (about 148 MB)">المثبّت 155,547,919 بايت (نحو 148 MB) · المحمولة 155,675,348 بايت (نحو 148 MB)</span></div>
         </div>
-        <div class="stub"><span>RECOMMENDED</span></div>
+        <div class="stub"><span>WINDOWS</span></div>
       </div>
       <div class="ticket rv">
         <div class="main">
-          <h3><svg width="20" height="20"><use href="#i-box"/></svg><span data-en="Portable">المحمولة</span></h3>
-          <p data-en="No install at all: unzip and run Jazb.exe. It doesn't auto-update, so grab new versions from the releases page yourself.">من غير تثبيت خالص: فك الضغط وشغّل Jazb.exe. مش بتتحدث لوحدها، فهات النسخ الجديدة من صفحة الإصدارات بنفسك.</p>
-          <a class="btn btn-ghost" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64-portable.zip"><svg width="16" height="16"><use href="#i-dl"/></svg>Jazb-1.0.1-x64-portable.zip</a>
-          <div class="size">155,675,348 <span data-en="bytes (about 148 MB)">بايت (نحو 148 MB)</span></div>
+          <h3><svg width="20" height="20"><use href="#i-dl"/></svg><span data-en="Android">أندرويد</span></h3>
+          <p data-en="The same Jazb on your phone: single, playlist and bulk downloads, in the same dark and gold. Runs on Android 8 and up; when an update is required, the app fetches it from here.">نفس جَذب على موبايلك: تحميل فردي وقوائم وجماعي، وبنفس الأسود والذهبي. بيشتغل على أندرويد 8 وأحدث، ولما يبقى في تحديث إجباري التطبيق بيجيبه من هنا.</p>
+          <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/android-v1.0/Jazb-Android-v1.0.apk"><svg width="16" height="16"><use href="#i-dl"/></svg>Jazb-Android-v1.0.apk</a>
+          <div class="size"><span data-en="110,972,249 bytes (about 106 MB) · Android 8.0+">110,972,249 بايت (نحو 106 MB) · أندرويد 8.0+</span></div>
         </div>
-        <div class="stub"><span>PORTABLE</span></div>
+        <div class="stub"><span>ANDROID</span></div>
+      </div>
+      <div class="ticket rv">
+        <div class="main">
+          <h3><svg width="20" height="20"><use href="#i-dl"/></svg><span data-en="Linux">لينكس</span></h3>
+          <p data-en="The AppImage runs as-is, no install and no fuss. There is also a .deb for Debian and Ubuntu, and a tar.gz if you would rather unpack it yourself.">الـ AppImage بتشتغل على طول، من غير تثبيت ولا وجع دماغ. وفي حزمة .deb لديبيان وأوبونتو، وtar.gz لو عايز تفكها بنفسك.</p>
+          <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x86_64.AppImage"><svg width="16" height="16"><use href="#i-dl"/></svg>Jazb-1.0.1-x86_64.AppImage</a>
+          <div class="alt"><a class="btn btn-ghost btn-sm" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-amd64.deb"><span data-en=".deb package">حزمة .deb</span></a><a class="btn btn-ghost btn-sm" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.tar.gz">tar.gz</a></div>
+          <div class="size"><span data-en="AppImage 135,600,964 · .deb 107,975,840 · tar.gz 135,277,718 bytes">AppImage ‏135,600,964 · ‏.deb ‏107,975,840 · ‏tar.gz ‏135,277,718 بايت</span></div>
+        </div>
+        <div class="stub"><span>LINUX</span></div>
+      </div>
+      <div class="ticket rv">
+        <div class="main">
+          <h3><svg width="20" height="20"><use href="#i-dl"/></svg><span data-en="macOS">ماك</span></h3>
+          <p data-en="Two builds: Apple silicon first, Intel below. The app is not Apple-signed, so the first time you open it, right-click and choose Open.">نسختان: شرائح آبل أولًا، وإنتل تحتها. التطبيق مش موقّع من آبل، فأول مرة تفتحه اضغط عليه بالزر الأيمن واختر «فتح».</p>
+          <a class="btn btn-gold" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-arm64.zip"><svg width="16" height="16"><use href="#i-dl"/></svg><span data-en="Apple Silicon — ">شرائح آبل — </span>Jazb-1.0.1-arm64.zip</a>
+          <div class="alt"><a class="btn btn-ghost btn-sm" href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/Jazb-1.0.1-x64.zip"><span data-en="Intel — ">إنتل — </span>Jazb-1.0.1-x64.zip</a></div>
+          <div class="size"><span data-en="Apple Silicon 331,970,185 bytes (about 317 MB) · Intel 338,403,495 bytes (about 323 MB)">شرائح آبل 331,970,185 بايت (نحو 317 MB) · إنتل 338,403,495 بايت (نحو 323 MB)</span></div>
+        </div>
+        <div class="stub"><span>MACOS</span></div>
       </div>
     </div>
     <p class="fineprint rv"><strong data-en="Check your download:">اتأكد من تحميلك:</strong> <span data-en="compare the file's SHA-256 against the">قارن بصمة SHA-256 للملف بملف</span> <a href="https://github.com/BakrFayez/jazb/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a> <span data-en="shipped with the release. All releases live on the">المرفق بالإصدار. وكل الإصدارات على</span> <a href="https://github.com/BakrFayez/jazb/releases" data-en="releases page">صفحة الإصدارات</a><span data-en=".">.</span></p>
