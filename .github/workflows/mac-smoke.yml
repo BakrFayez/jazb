@@ -1,0 +1,72 @@
+name: macOS smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            zip: Jazb-1.0.1-x64.zip
+            label: intel
+          - runner: macos-latest
+            zip: Jazb-1.0.1-arm64.zip
+            label: apple-silicon
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Download the published macOS build
+        run: |
+          curl -L -o jazb.zip "https://github.com/BakrFayez/jazb/releases/download/v1.0.1/${{ matrix.zip }}"
+          ls -la jazb.zip
+          unzip -q jazb.zip -d jazb-app
+          find jazb-app -maxdepth 3 -name "*.app"
+
+      - name: Launch the app
+        run: |
+          APP=$(find "$PWD/jazb-app" -maxdepth 2 -name "Jazb.app" | head -1)
+          echo "App bundle: $APP"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          xattr -dr com.apple.quarantine "$APP" || true
+          open "$APP"
+          sleep 25
+          pgrep -fl Jazb || echo "no Jazb process found"
+
+      - name: Wait for engine provisioning (yt-dlp download on first run)
+        run: |
+          for i in $(seq 1 24); do
+            if find ~/Library/Application\ Support -iname "yt-dlp*" -type f 2>/dev/null | grep -q .; then
+              echo "engine binary provisioned after ~$((i * 10))s"
+              break
+            fi
+            sleep 10
+          done
+          echo "--- app data tree ---"
+          find ~/Library/Application\ Support -maxdepth 3 -iname "*jazb*" 2>/dev/null | head -30
+
+      - name: Capture screenshots
+        run: |
+          screencapture -x "shot-home-${{ matrix.label }}.png" || echo "screencapture failed"
+          sleep 5
+          screencapture -x "shot-later-${{ matrix.label }}.png" || echo "screencapture failed"
+          ls -la *.png || true
+
+      - name: Verify the provisioned engine runs
+        run: |
+          YT=$(find ~/Library/Application\ Support -iname "yt-dlp*" -type f 2>/dev/null | head -1)
+          echo "engine at: $YT"
+          if [ -n "$YT" ]; then "$YT" --version; else echo "engine binary not found"; fi
+          pgrep -fl Jazb || echo "app no longer running"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-shots-${{ matrix.label }}
+          path: "*.png"
+          if-no-files-found: warn
