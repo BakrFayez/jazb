@@ -13,16 +13,16 @@ jobs:
       matrix:
         include:
           - runner: macos-15-intel
-            zip: Jazb-1.0.2-x64.zip
+            zip: Jazb-1.0.3-x64.zip
             label: intel
           - runner: macos-latest
-            zip: Jazb-1.0.2-arm64.zip
+            zip: Jazb-1.0.3-arm64.zip
             label: apple-silicon
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Download the published macOS build
         run: |
-          curl -L -o jazb.zip "https://github.com/BakrFayez/jazb/releases/download/v1.0.2/${{ matrix.zip }}"
+          curl -L -o jazb.zip "https://github.com/BakrFayez/jazb/releases/download/v1.0.3/${{ matrix.zip }}"
           ls -la jazb.zip
           unzip -q jazb.zip -d jazb-app
           find jazb-app -maxdepth 3 -name "*.app"
