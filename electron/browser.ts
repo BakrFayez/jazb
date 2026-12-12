@@ -185,7 +185,11 @@ export function createBrowser(deps:BrowserDeps){
     if(existing){if(kind!=='file')existing.url=rawUrl;return;}
     const c:Candidate={id:'c'+(++seq),url:rawUrl,type:kind,host:u.hostname,
       label:decodeURIComponent(u.pathname.split('/').filter(Boolean).at(-1)||u.hostname).slice(0,120),
-      duration:null,height:null,size:size,sizeApprox:false,
+      // For manifests (HLS/DASH) the response content-length is the playlist file's own
+      // length, not the media size — seeding it produced false sizes (often "0 KB").
+      // Manifest candidates start with no size; enrich() fills an estimate only when
+      // bandwidth and duration are both known, otherwise the row shows duration alone.
+      duration:null,height:null,size:kind==='file'?size:null,sizeApprox:false,
       drm:false,short:false,ad:AD_PATTERN.test(rawUrl),playerUsed:false,
       media:details.resourceType==='media',score:0,isMain:false,status:'probing',ext,seenAt:Date.now()};
     score(c);

@@ -4,6 +4,17 @@ All notable changes to Jazb are documented here, following [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-12
+
+Maintenance release — update reliability and display fixes.
+
+- Hardened in-app updates after a field failure in which an older install found the new version but every download failed instantly: update downloads are now plain full downloads with no differential reconstruction, the updater prepares and write-tests its cache folder before downloading, update errors are logged in full, a failed download is retried once after a cache reset, and the update card names the actual failure (check, download, cache or damaged install) and offers a manual installer download when a download cannot complete.
+- Fixed built-in browser stream candidates showing a false "0 KB" size: a stream candidate now shows a size only when it is known or estimated from the manifest bandwidth and duration; otherwise it shows the duration alone.
+- Fixed cached history thumbnails being saved under a misleading file extension: a cached thumbnail now carries the extension of its real image format.
+- Fixed the Settings filename-template field rendering garbled in the Arabic (RTL) interface; the field now always renders left-to-right. The stored value was already correct.
+- Cleaned the default filename template of a stale fragment: new downloads are named `%(title)s [%(id)s].%(ext)s`. Existing users' saved templates are unchanged.
+- Corrected the macOS build script to produce the per-architecture zip packages (x64 and arm64) that are actually shipped, instead of a universal build.
+
 ## [1.0.3] - 2026-12-12
 
 - Added a built-in browser with precise stream detection: HLS/DASH manifests and direct media files are parsed and ranked into a short candidate list (main content badged, short items labeled as possible ads, DRM-protected streams labeled and never downloadable), popups and well-known ad/tracker domains are blocked, and downloads run through the normal queue with the page's referer, cookies and user agent. A failed download now offers to open its link in the built-in browser.

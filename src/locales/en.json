@@ -221,5 +221,9 @@
   "update_advanced": "Advanced update settings",
   "update_save": "Save update source",
   "update_log": "Open update log",
-  "update_configError": "Could not save. Check the names and finish any update in progress."
+  "update_configError": "Could not save. Check the names and finish any update in progress.",
+  "update_manual": "Download the installer manually",
+  "update_downloadError": "Could not download the update. See the update log; try again later, or download the installer manually.",
+  "update_cacheError": "Could not prepare the update download folder on this device. See the update log, or download the installer manually.",
+  "update_damaged": "This installation's update configuration file is missing or damaged. Download the installer manually to repair the installation."
 }
