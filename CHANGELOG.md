@@ -4,6 +4,20 @@ All notable changes to Jazb are documented here, following [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-12
+
+- Added a built-in browser with precise stream detection: HLS/DASH manifests and direct media files are parsed and ranked into a short candidate list (main content badged, short items labeled as possible ads, DRM-protected streams labeled and never downloadable), popups and well-known ad/tracker domains are blocked, and downloads run through the normal queue with the page's referer, cookies and user agent. A failed download now offers to open its link in the built-in browser.
+- Added an MP3 choice at download time: starting any download — single, playlist, bulk or from the built-in browser — first asks Video or "MP3 — audio only". The manual converter is unchanged.
+- Playlists now download into a subfolder named after the playlist inside the downloads folder; an existing folder is reused.
+- Downloaded items show their real thumbnail in history and the queue: the source poster when available, otherwise a frame generated from the finished file. Thumbnails are cached locally and removed with their history entry.
+- The Windows installer no longer creates a desktop shortcut when updating an existing installation (a fresh install still creates it once), and the Start Menu entry stays single; Linux packages keep a single .desktop entry that is overwritten in place, and macOS has no installer.
+- Removed the "Electron" label next to the app name everywhere a user can see it: the About version pill shows the version only, notifications, tray, dialogs and the Linux/macOS app names read "Jazb" only, and the built-in browser sends a standard browser user agent with no Electron token.
+- Notifications: every OS notification now goes through the single Settings toggle ("Notifications", on by default), and completion notifications name the finished file.
+- Fixed the About screen showing the GitHub icon twice; it now appears once.
+- Polish: progress bars and speed readouts are smoothed, views and job cards transition subtly, and the built-in browser uses the same names and labels as the Android app.
+- electron-updater 6.8.11 → 6.8.12; electron-builder 26.18.0 → 26.18.1. Electron 39.8.10 and Vite 7.3.8 were already current.
+
+
 ## [1.0.2] - 2026-12-11
 
 - Fixed engine provisioning on macOS: the macOS yt-dlp build is now downloaded on macOS instead of the Linux build, and FFmpeg/FFprobe are also located in `/usr/local/bin` and `/opt/homebrew/bin` (Homebrew paths).
