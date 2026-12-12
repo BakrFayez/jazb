@@ -6,17 +6,17 @@
 
 ## التحميل
 
-جَذب 1.0.3 لسطح المكتب متاح لويندوز ولينكس وماك، وجَذب للأندرويد على الإصدار 1.2. كل النسخ على [GitHub Releases](https://github.com/BakrFayez/jazb/releases). تحقّق من SHA-256 باستخدام `SHA256SUMS.txt` المرفق بكل إصدار.
+جَذب 1.0.4 لسطح المكتب متاح لويندوز ولينكس وماك، وجَذب للأندرويد على الإصدار 1.2. كل النسخ على [GitHub Releases](https://github.com/BakrFayez/jazb/releases). تحقّق من SHA-256 باستخدام `SHA256SUMS.txt` المرفق بكل إصدار.
 
-- **ويندوز 10/11 (x64):** [المثبّت](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-x64.exe) مع تحديثات داخل التطبيق، أو [الحزمة المحمولة](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-x64-portable.zip) دون تثبيت.
+- **ويندوز 10/11 (x64):** [المثبّت](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-x64.exe) مع تحديثات داخل التطبيق، أو [الحزمة المحمولة](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-x64-portable.zip) دون تثبيت.
 - **أندرويد:** [ملف APK](https://github.com/BakrFayez/jazb/releases/download/android-v1.2/Jazb-Android-v1.2.apk) — يتطلب أندرويد 8.0 أو أحدث. تحديثات التطبيق تصل عبر قناة الإصدارات نفسها وتكون إجبارية عند نشرها.
-- **لينكس:** [AppImage](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-x86_64.AppImage) يعمل دون تثبيت، و[حزمة .deb](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-amd64.deb) لديبيان/أوبونتو، و[tar.gz](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-x64.tar.gz).
-- **ماك:** [Apple Silicon](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-arm64.zip) و[Intel](https://github.com/BakrFayez/jazb/releases/download/v1.0.3/Jazb-1.0.3-x64.zip) — نسخ غير موقعة؛ عند أول تشغيل اضغط بالزر الأيمن على التطبيق واختر «فتح».
+- **لينكس:** [AppImage](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-x86_64.AppImage) يعمل دون تثبيت، و[حزمة .deb](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-amd64.deb) لديبيان/أوبونتو، و[tar.gz](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-x64.tar.gz).
+- **ماك:** [Apple Silicon](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-arm64.zip) و[Intel](https://github.com/BakrFayez/jazb/releases/download/v1.0.4/Jazb-1.0.4-x64.zip) — نسخ غير موقعة؛ عند أول تشغيل اضغط بالزر الأيمن على التطبيق واختر «فتح».
 
 تطبيق سطح مكتب Electron + TypeScript + Vite بواجهة عربية RTL وإنجليزية LTR. خط Cairo متغيّر محليًا (400/600/700/900)، وInter للإنجليزية والأرقام. يعمل دون CDN.
 
 ## الاستخدام
-على Windows 10/11 x64، شغّل `Jazb-1.0.3-x64.exe` أو فك الحزمة المحمولة وشغّل `Jazb.exe`. لا يلزم Python أو FFmpeg على ويندوز؛ يُنزّل أول تشغيل yt-dlp وFFmpeg وFFprobe من مستودعاتها الرسمية إلى `%APPDATA%\jazb\engines` مع تقدم فعلي. **يلزم الإنترنت في أول تشغيل.** النسخة غير موقعة رقميًا وقد يحذر SmartScreen.
+على Windows 10/11 x64، شغّل `Jazb-1.0.4-x64.exe` أو فك الحزمة المحمولة وشغّل `Jazb.exe`. لا يلزم Python أو FFmpeg على ويندوز؛ يُنزّل أول تشغيل yt-dlp وFFmpeg وFFprobe من مستودعاتها الرسمية إلى `%APPDATA%\jazb\engines` مع تقدم فعلي. **يلزم الإنترنت في أول تشغيل.** النسخة غير موقعة رقميًا وقد يحذر SmartScreen.
 
 ألصق رابطًا بـ Ctrl+V في أي مكان أو اسحبه إلى النافذة؛ اختر الجودة والصيغة ومجلد الإخراج واضغط تحميل. الافتراضي مجلد `Downloads\جذب` الخاص بالمستخدم. غيّره من الرئيسية أو الإعدادات بمنتقي مجلد النظام. يدعم المحرك أكثر من 1000 موقع؛ الإتاحة تعتمد على الموقع والمنطقة والصلاحيات، ولا توجد تغطية لكل موقع بلا استثناء.
 
@@ -65,4 +65,4 @@ DISPLAY=:99 node scripts/product-check.cjs
 
 ## تحديث البرنامج الداخلي
 
-يُحدّث Jazb نفسه عبر `electron-updater` وGitHub Releases، مع موافقة قبل التنزيل وتقدم وإعادة تشغيل اختيارية، وبأداة التحديث المناسبة لكل نظام (NSIS لويندوز، وAppImage للينكس، وMacUpdater لماك). المصدر الافتراضي `BakrFayez/jazb` قابل للتغيير من `update.config.json` والإعدادات المتقدمة. راجع [دليل التحديث والإصدار وحدود الأمان](UPDATE-AR.md). التحقق SHA-512 يكشف تلف الحزمة، لكنه لا يعوّض توقيع الناشر؛ النسخ غير موقعة. أحدث إصدار: [v1.0.3](https://github.com/BakrFayez/jazb/releases/tag/v1.0.3).
+يُحدّث Jazb نفسه عبر `electron-updater` وGitHub Releases، مع موافقة قبل التنزيل وتقدم وإعادة تشغيل اختيارية، وبأداة التحديث المناسبة لكل نظام (NSIS لويندوز، وAppImage للينكس، وMacUpdater لماك). المصدر الافتراضي `BakrFayez/jazb` قابل للتغيير من `update.config.json` والإعدادات المتقدمة. راجع [دليل التحديث والإصدار وحدود الأمان](UPDATE-AR.md). التحقق SHA-512 يكشف تلف الحزمة، لكنه لا يعوّض توقيع الناشر؛ النسخ غير موقعة. أحدث إصدار: [v1.0.4](https://github.com/BakrFayez/jazb/releases/tag/v1.0.4).
