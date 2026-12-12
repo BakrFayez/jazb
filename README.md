@@ -22,7 +22,7 @@ An open-source video, audio and playlist downloader for Windows, Android, Linux 
 
 ![Playlist selection](assets/screenshot-03-playlist.png)
 
-More: [History](assets/screenshot-04-history.png) · [Settings](assets/screenshot-05-settings.png) · [Light theme](assets/screenshot-06-light.png) · [English interface](assets/screenshot-07-english.png).
+More: [History](assets/screenshot-04-history.png) · [Settings](assets/screenshot-05-settings.png) · [Light theme](assets/screenshot-06-light.png) · [English interface](assets/screenshot-07-english.png) · [About](assets/screenshot-08-about.png) · [Download complete](assets/screenshot-09-success.png).
 
 ## Features
 Video/audio formats, playlist selection, 1–5 concurrent downloads, resumable queue, searchable history, local conversion, dark/light themes and optional clipboard monitoring. Availability depends on the source.
