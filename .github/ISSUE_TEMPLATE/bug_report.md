@@ -6,7 +6,7 @@ labels: bug
 ---
 
 **Jazb version / إصدار جذب:**
-(e.g. 1.0.2)
+(e.g. 1.0.3)
 
 **Operating system / نظام التشغيل:**
 (e.g. Windows 11 23H2 x64, macOS 15 arm64, Ubuntu 24.04, Android 14)
