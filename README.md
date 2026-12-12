@@ -8,7 +8,7 @@ One link. We take care of the rest.
 
 [العربية](README-AR.md) · [Website](https://bakrfayez.github.io/jazb/)
 
-![Windows 10/11](assets/badge-windows.svg) ![MIT](assets/badge-license.svg) ![Version 1.0.3](assets/badge-version.svg)
+![Windows 10/11](assets/badge-windows.svg) ![Linux](assets/badge-linux.svg) ![macOS](assets/badge-macos.svg) ![Android](assets/badge-android.svg) ![MIT](assets/badge-license.svg) ![Version 1.0.3](assets/badge-version.svg)
 
 ![Jazb](assets/readme-header.png)
 
