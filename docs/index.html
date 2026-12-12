@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جَذب — رابط واحد… والباقي علينا</title>
 <meta name="description" content="جَذب: تطبيق مفتوح المصدر لتحميل الفيديو والصوت والقوائم — لويندوز وأندرويد ولينكس وماك. الصق الرابط، اختر الجودة، وخلاص.">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://bakrfayez.github.io/jazb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jazb">
+<meta property="og:title" content="جَذب — رابط واحد… والباقي علينا">
+<meta property="og:description" content="جَذب: تطبيق مفتوح المصدر لتحميل الفيديو والصوت والقوائم — لويندوز وأندرويد ولينكس وماك. الصق الرابط، اختر الجودة، وخلاص.">
+<meta property="og:url" content="https://bakrfayez.github.io/jazb/">
+<meta property="og:image" content="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جَذب — رابط واحد… والباقي علينا">
+<meta name="twitter:description" content="جَذب: تطبيق مفتوح المصدر لتحميل الفيديو والصوت والقوائم — لويندوز وأندرويد ولينكس وماك. الصق الرابط، اختر الجودة، وخلاص.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/social-preview.png">
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,6 +36,11 @@
   html[lang="en"] body{font-family:'Inter',system-ui,sans-serif}
   html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] .brand,html[lang="en"] .big-num{font-family:'Space Grotesk','Inter',sans-serif}
   a{color:inherit}
+  img{max-width:100%}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:#2b2b25;border-radius:99px;border:2px solid var(--bg)}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
   ::selection{background:var(--gold);color:#191203}
   /* ---------- header ---------- */
@@ -39,20 +57,21 @@
   .lang button.on{background:var(--gold);color:#191203}
   .gh{display:inline-flex;color:var(--muted)}
   .gh:hover{color:var(--paper)}
-  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 24px;font-size:16px;border:1.5px solid var(--paper);background:transparent;color:var(--paper);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 24px;font-size:16px;min-height:48px;border:1.5px solid var(--paper);background:transparent;color:var(--paper);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;cursor:pointer}
   .btn svg{flex:none}
   .btn-gold{background:var(--gold);border-color:var(--gold);color:#191203;box-shadow:5px 5px 0 rgba(0,0,0,.5)}
   .btn-gold:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.5)}
   .btn-gold:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
   .btn-ghost:hover{background:var(--panel2)}
-  .btn-sm{padding:7px 16px;font-size:14px}
+  .btn-sm{padding:7px 16px;font-size:14px;min-height:44px}
+  .lang button{min-height:40px;display:inline-flex;align-items:center}
   /* ---------- hero ---------- */
-  .hero{padding:76px 0 30px;position:relative}
+  .hero{padding-top:76px;padding-bottom:30px;position:relative}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
   .kicker{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-weight:700;font-size:14.5px;border:1px dashed #55481f;border-radius:999px;padding:4px 14px}
   .kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;animation:pulse 2.2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-  h1{font-size:56px;font-weight:900;line-height:1.3;margin:22px 0 6px}
+  h1{font-size:clamp(36px,6vw,56px);font-weight:900;line-height:1.3;margin:22px 0 6px;text-wrap:balance}
   html[lang="en"] h1{line-height:1.12;letter-spacing:-.5px}
   h1 .u{position:relative;white-space:nowrap;color:var(--gold)}
   h1 .u svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:12px}
@@ -101,7 +120,7 @@
   section{padding:74px 0 8px}
   .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
   .sec-head .no{font-family:'Space Grotesk',sans-serif;color:var(--gold);font-weight:700;font-size:15px}
-  h2{font-size:33px;font-weight:900;line-height:1.4}
+  h2{font-size:clamp(26px,4.5vw,33px);font-weight:900;line-height:1.4;text-wrap:balance}
   html[lang="en"] h2{line-height:1.2}
   .sec-sub{color:var(--muted);max-width:620px;margin-bottom:36px;font-size:16.5px}
   /* features as editorial rows */
@@ -109,7 +128,8 @@
   .feat-row{display:grid;grid-template-columns:64px 52px 1fr;gap:18px;padding:26px 6px;border-bottom:1px solid var(--line);align-items:start;transition:background .2s}
   .feat-row:hover{background:var(--panel)}
   .feat-row .idx{font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--muted);padding-top:8px}
-  .feat-ic{width:46px;height:46px;border:1.5px solid #3a3a32;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);background:var(--panel);transform:rotate(-3deg)}
+  .feat-ic{width:46px;height:46px;border:1.5px solid #3a3a32;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);background:var(--panel);transform:rotate(-3deg);transition:transform .25s ease}
+  @media (hover:hover){.feat-row:hover .feat-ic{transform:rotate(0deg)}}
   .feat-row:nth-child(even) .feat-ic{transform:rotate(3deg)}
   .feat-row h3{font-size:19.5px;font-weight:800}
   .feat-row p{color:var(--muted);font-size:15.5px;max-width:640px}
@@ -129,7 +149,8 @@
   .shots .col{display:grid;gap:20px}
   /* download tickets */
   .tickets{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .ticket{border:1.5px solid #3a3a32;border-radius:14px;background:var(--panel);display:grid;grid-template-columns:1fr 86px;overflow:hidden}
+  .ticket{border:1.5px solid #3a3a32;border-radius:14px;background:var(--panel);display:grid;grid-template-columns:1fr 86px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+  @media (hover:hover){.ticket:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}}
   .ticket .main{padding:24px}
   .ticket h3{font-size:21px;font-weight:900;display:flex;gap:10px;align-items:center}
   .ticket h3 svg{color:var(--gold)}
@@ -160,12 +181,51 @@
   .rv.in{opacity:1;transform:none}
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr}
-    h1{font-size:40px}
     .steps,.notes,.tickets{grid-template-columns:1fr}
     .shots{grid-template-columns:1fr}
     .nav nav{display:none}
-    .feat-row{grid-template-columns:44px 1fr}
+    .feat-row{grid-template-columns:52px 1fr}
     .feat-row .idx{display:none}
+    .ticket p{min-height:0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    section{padding:54px 0 4px}
+    .nav{height:60px;gap:10px}
+    .nav img{width:30px;height:30px}
+    .brand{font-size:20px}
+    .nav .sp{gap:9px}
+    .lang button{min-height:44px;padding:5px 11px}
+    .nav .btn{display:none}
+    .hero{padding-top:44px;padding-bottom:8px}
+    .hero-grid{gap:40px}
+    .kicker{font-size:13.5px}
+    .hero p.lead{font-size:17.5px}
+    html[lang="en"] .hero p.lead{font-size:16.5px}
+    .cta{gap:12px;margin-top:26px}
+    .cta .btn{flex:1 1 150px}
+    .mock{transform:none}
+    .shots figure.tilt{transform:none}
+    .chip-float{font-size:12.5px;padding:6px 11px}
+    .cf2{inset-inline-end:0}
+    .marquee{margin-top:46px}
+    .sec-head{gap:12px;margin-bottom:10px}
+    .sec-sub{font-size:15.5px;margin-bottom:28px}
+    .feat-row{grid-template-columns:46px 1fr;gap:13px;padding:20px 2px}
+    .feat-ic{width:44px;height:44px}
+    .feat-row h3{font-size:18px}
+    .feat-row p{font-size:15px}
+    .step{padding:20px}
+    .ticket{grid-template-columns:1fr 56px}
+    .ticket .main{padding:18px}
+    .ticket h3{font-size:19px}
+    .ticket p{font-size:14.5px}
+    .ticket .main>.btn{width:100%}
+    .ticket .alt .btn{flex:1 1 120px}
+    .ticket .stub span{font-size:11px;letter-spacing:2px}
+    .fineprint{padding:14px 16px;font-size:13.5px}
+    footer{margin-top:60px}
+    footer .end{margin-inline-start:0}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -195,6 +255,7 @@
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 00-3 18.3c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5a9.5 9.5 0 003-18.3z"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 015.5 7h2L9 4.8h6L16.5 7h2A1.5 1.5 0 0120 8.5V18a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18V8.5z"/><circle cx="12" cy="12.8" r="3.4"/></symbol>
+  <symbol id="i-browser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.2h17"/><path d="M6.2 7.1h.3M8.9 7.1h.3"/><path d="M10.4 12.1l4.8 2.4-4.8 2.4z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <header>
@@ -208,8 +269,8 @@
     </nav>
     <div class="sp">
       <div class="lang" role="group" aria-label="Language">
-        <button id="btn-ar" class="on" onclick="setLang('ar')">عربي</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" class="on" aria-pressed="true" onclick="setLang('ar')">عربي</button>
+        <button id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
       </div>
       <a class="gh" href="https://github.com/BakrFayez/jazb" aria-label="GitHub"><svg width="21" height="21"><use href="#i-gh"/></svg></a>
       <a class="btn btn-gold btn-sm" href="#download"><svg width="15" height="15"><use href="#i-dl"/></svg><span data-en="Download">تحميل</span></a>
@@ -217,6 +278,7 @@
   </div>
 </header>
 
+<main>
 <div class="wrap hero">
   <div class="hero-grid">
     <div class="rv in">
@@ -255,9 +317,9 @@
 
 <div class="marquee" aria-hidden="true"><div class="run" id="run"></div></div>
 
-<section id="features">
+<section id="features" aria-labelledby="h-features">
   <div class="wrap">
-    <div class="sec-head rv"><span class="no">01</span><h2 data-en="What it actually does">بيعمل إيه بالظبط؟</h2></div>
+    <div class="sec-head rv"><span class="no">01</span><h2 id="h-features" data-en="What it actually does">بيعمل إيه بالظبط؟</h2></div>
     <p class="sec-sub rv" data-en="No feature bingo. These are the things you'll use every day, in the order you'll probably use them.">من غير زحمة مصطلحات — دي الحاجات اللي هتستخدمها فعلًا كل يوم، بالترتيب اللي هتحتاجها بيه غالبًا.</p>
     <div class="feat rv">
       <div class="feat-row">
@@ -268,41 +330,53 @@
       </div>
       <div class="feat-row">
         <span class="idx">/ 02</span>
-        <span class="feat-ic"><svg width="21" height="21"><use href="#i-list"/></svg></span>
-        <div><h3 data-en="Playlists without the headache">قوائم تشغيل من غير صداع</h3>
-        <p data-en="Up to 100 items at once. Tick the ones you want — or a range — see the file names before anything downloads, and reorder if you like.">لحد 100 عنصر مرة واحدة. علّم على اللي عايزه — أو نطاق كامل — وشوف أسماء الملفات قبل ما أي حاجة تتحمّل، وبدّل الترتيب لو حابب.</p></div>
+        <span class="feat-ic"><svg width="21" height="21"><use href="#i-music"/></svg></span>
+        <div><h3 data-en="Video or MP3? You decide at download time">فيديو ولا MP3؟ القرار وقت التحميل</h3>
+        <p data-en="The moment a download starts, Jazb asks: the video at your chosen quality, or just the audio as a best-quality MP3? No downloading the video first and converting it by hand — and the manual converter is still there for files you already have.">أول ما يبدأ أي تحميل، جَذب بيسألك: الفيديو بالجودة اللي اخترتها، ولا الصوت بس MP3 بأفضل جودة؟ من غير ما تحمّل الفيديو الأول وبعدين تحوّله بإيدك — وأداة التحويل اليدوي موجودة زي ما هي لملفاتك اللي عندك أصلًا.</p></div>
       </div>
       <div class="feat-row">
         <span class="idx">/ 03</span>
+        <span class="feat-ic"><svg width="21" height="21"><use href="#i-list"/></svg></span>
+        <div><h3 data-en="Playlists without the headache">قوائم تشغيل من غير صداع</h3>
+        <p data-en="Up to 100 items at once. Tick the ones you want — or a range — see the file names before anything downloads, and reorder if you like. Every playlist lands in a folder named after it, created automatically, with its items inside.">لحد 100 عنصر مرة واحدة. علّم على اللي عايزه — أو نطاق كامل — وشوف أسماء الملفات قبل ما أي حاجة تتحمّل، وبدّل الترتيب لو حابب. وكل قائمة بتنزل في مجلد باسمها بيتنشأ تلقائيًا، وعناصرها جوّاه.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="idx">/ 04</span>
         <span class="feat-ic"><svg width="21" height="21"><use href="#i-layers"/></svg></span>
         <div><h3 data-en="Five downloads at a time, pause whenever">خمس تحميلات مع بعض، ووقّف وقت ما تحب</h3>
         <p data-en="Pause and resume any task, import up to 100 links from a TXT file, and convert files you already have with the built-in FFmpeg tools.">أوقف واستأنف أي مهمة، استورد لحد 100 رابط من ملف TXT، وحوّل ملفات عندك أصلًا بأدوات FFmpeg المدمجة.</p></div>
       </div>
       <div class="feat-row">
-        <span class="idx">/ 04</span>
-        <span class="feat-ic"><svg width="21" height="21"><use href="#i-clock"/></svg></span>
-        <div><h3 data-en="A history that stays on your machine">سجلّ تحميلات يفضل عندك</h3>
-        <p data-en="Everything you downloaded, searchable in a blink, exportable to JSON or CSV. Stored locally — because it's your business, not ours.">كل اللي حمّلته، ببحث فوري وتصدير JSON وCSV. محفوظ محليًا — لأنه يخصّك إنت، مش حد تاني.</p></div>
+        <span class="idx">/ 05</span>
+        <span class="feat-ic"><svg width="21" height="21"><use href="#i-browser"/></svg></span>
+        <div><h3 data-en="A built-in browser, for when the direct link fails">متصفح مدمج… لما الرابط المباشر يفشل</h3>
+        <p data-en="When a site won't hand over a direct link, open its page in Jazb's own browser and press play: it spots the real stream, parses and ranks what it finds, and marks the main content — while blocking ads and pop-ups before they can ruin the download. Whatever it captures downloads with the page's own session and cookies.">لو موقع ما سلّمش رابط مباشر، افتح صفحته في متصفح جَذب نفسه وشغّل الفيديو: المتصفح بيلقط البث الحقيقي، وبيحلّل اللي يلاقيه ويرتّبه ويعلّم على المحتوى الرئيسي — وبيحجب الإعلانات والنوافذ المنبثقة قبل ما تبوّظ عليك التحميل. واللي يلقطه بيتحمّل بجلسة الصفحة وكوكيزها نفسها.</p></div>
       </div>
       <div class="feat-row">
-        <span class="idx">/ 05</span>
+        <span class="idx">/ 06</span>
+        <span class="feat-ic"><svg width="21" height="21"><use href="#i-clock"/></svg></span>
+        <div><h3 data-en="A history that stays on your machine">سجلّ تحميلات يفضل عندك</h3>
+        <p data-en="Everything you downloaded, searchable in a blink, exportable to JSON or CSV. Each item shows its real thumbnail — a picture of the content itself, not a generic icon. Stored locally — because it's your business, not ours.">كل اللي حمّلته، ببحث فوري وتصدير JSON وCSV. وكل عنصر بيظهر بصورته الحقيقية — صورة المحتوى نفسه، مش أيقونة عامة. محفوظ محليًا — لأنه يخصّك إنت، مش حد تاني.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="idx">/ 07</span>
         <span class="feat-ic"><svg width="21" height="21"><use href="#i-lang"/></svg></span>
         <div><h3 data-en="Arabic first, English done properly">عربي من الأول، وإنجليزي معمول صح</h3>
         <p data-en="A full Arabic RTL interface and a real English LTR one — not a mirror image. Dark and light themes, with Cairo and Inter built in.">واجهة عربية RTL كاملة وواجهة إنجليزية LTR حقيقية — مش صورة معكوسة. وضع داكن وفاتح، وخطّا Cairo وInter مدمجان.</p></div>
       </div>
       <div class="feat-row">
-        <span class="idx">/ 06</span>
+        <span class="idx">/ 08</span>
         <span class="feat-ic"><svg width="21" height="21"><use href="#i-refresh"/></svg></span>
         <div><h3 data-en="It updates itself — after asking you">بيحدّث نفسه — بعد ما يستأذنك</h3>
-        <p data-en="The installer edition checks for updates at launch and every 6 hours. Nothing downloads or installs until you say yes.">نسخة المثبّت بتفحص التحديثات عند التشغيل وكل 6 ساعات. مفيش حاجة بتتحمّل ولا بتتثبّت غير لما تقول آه.</p></div>
+        <p data-en="The installer edition checks for updates at launch and every 6 hours. Nothing downloads or installs until you say yes. Notifications have their own switch in Settings — on or off is your call.">نسخة المثبّت بتفحص التحديثات عند التشغيل وكل 6 ساعات. مفيش حاجة بتتحمّل ولا بتتثبّت غير لما تقول آه. وللإشعارات مفتاح خاص في الإعدادات — تشغيلها أو إيقافها قرارك.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section aria-labelledby="h-steps">
   <div class="wrap">
-    <div class="sec-head rv"><span class="no">02</span><h2 data-en="Three steps. That's the manual.">ثلاث خطوات. وده كل الشرح.</h2></div>
+    <div class="sec-head rv"><span class="no">02</span><h2 id="h-steps" data-en="Three steps. That's the manual.">ثلاث خطوات. وده كل الشرح.</h2></div>
     <p class="sec-sub rv" data-en="If a downloader needs a tutorial, it was built wrong.">لو برنامج تحميل احتاج شرح، يبقى اتعمل غلط من الأول.</p>
     <div class="steps">
       <div class="step rv"><div class="big-num">1</div><h3 data-en="Paste">الصق</h3><p data-en="Drop the link in, drag it, or just press Ctrl+V. Jazb reads it and shows you what's inside.">ارمِ الرابط، اسحبه، أو دوس Ctrl+V. جَذب بيقراه ويوريك اللي جواه.</p></div>
@@ -312,23 +386,23 @@
   </div>
 </section>
 
-<section id="shots">
+<section id="shots" aria-labelledby="h-shots">
   <div class="wrap">
-    <div class="sec-head rv"><span class="no">03</span><h2 data-en="Straight from the app">من التطبيق نفسه</h2></div>
+    <div class="sec-head rv"><span class="no">03</span><h2 id="h-shots" data-en="Straight from the app">من التطبيق نفسه</h2></div>
     <p class="sec-sub rv" data-en="Real screenshots, not renders. What you see is what installs.">لقطات حقيقية، مش تصميمات. اللي شايفه هنا هو اللي هيتثبّت عندك.</p>
     <div class="shots">
-      <figure class="rv"><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-02-downloading.png" alt="Jazb downloading" loading="lazy"><figcaption><svg width="14" height="14"><use href="#i-cam"/></svg><span data-en="A real download, mid-flight">تحميل فعلي وهو شغال</span></figcaption></figure>
+      <figure class="rv"><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-02-downloading.png" alt="Jazb downloading" loading="lazy" decoding="async"><figcaption><svg width="14" height="14"><use href="#i-cam"/></svg><span data-en="A real download, mid-flight">تحميل فعلي وهو شغال</span></figcaption></figure>
       <div class="col">
-        <figure class="tilt rv"><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-01-home.png" alt="Jazb home" loading="lazy"><figcaption><svg width="14" height="14"><use href="#i-cam"/></svg><span data-en="Home screen">الشاشة الرئيسية</span></figcaption></figure>
-        <figure class="rv"><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-03-playlist.png" alt="Jazb playlist" loading="lazy"><figcaption><svg width="14" height="14"><use href="#i-cam"/></svg><span data-en="Picking playlist items">اختيار عناصر قائمة</span></figcaption></figure>
+        <figure class="tilt rv"><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-01-home.png" alt="Jazb home" loading="lazy" decoding="async"><figcaption><svg width="14" height="14"><use href="#i-cam"/></svg><span data-en="Home screen">الشاشة الرئيسية</span></figcaption></figure>
+        <figure class="rv"><img src="https://raw.githubusercontent.com/BakrFayez/jazb/main/assets/screenshot-03-playlist.png" alt="Jazb playlist" loading="lazy" decoding="async"><figcaption><svg width="14" height="14"><use href="#i-cam"/></svg><span data-en="Picking playlist items">اختيار عناصر قائمة</span></figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
-<section id="download">
+<section id="download" aria-labelledby="h-download">
   <div class="wrap">
-    <div class="sec-head rv"><span class="no">04</span><h2 data-en="Get it">التحميل</h2></div>
+    <div class="sec-head rv"><span class="no">04</span><h2 id="h-download" data-en="Get it">التحميل</h2></div>
     <p class="sec-sub rv" data-en="The same app and the same look, on whichever system you use. Desktop is at 1.0.3; Android is at 1.2.">نفس التطبيق ونفس الشكل، على النظام اللي بتستخدمه. سطح المكتب على الإصدار 1.0.3، والأندرويد على الإصدار 1.2.</p>
     <div class="tickets">
       <div class="ticket gold-t rv">
@@ -375,9 +449,9 @@
   </div>
 </section>
 
-<section id="notes">
+<section id="notes" aria-labelledby="h-notes">
   <div class="wrap">
-    <div class="sec-head rv"><span class="no">05</span><h2 data-en="Straight talk, up front">كلام صريح من الأول</h2></div>
+    <div class="sec-head rv"><span class="no">05</span><h2 id="h-notes" data-en="Straight talk, up front">كلام صريح من الأول</h2></div>
     <p class="sec-sub rv" data-en="Three things we'd rather tell you now than have you discover later.">ثلاث حاجات نفضّل نقولها لك دلوقتي بدل ما تكتشفها بعدين.</p>
     <div class="notes">
       <div class="note rv"><svg width="24" height="24"><use href="#i-info"/></svg><h3 data-en="SmartScreen will warn you">SmartScreen هيحذّرك</h3><p data-en="The installer isn't code-signed, so Windows may show a warning on first run. Verify the checksum, then choose “More info” → “Run anyway”.">المثبّت مش موقّع رقميًا، فويندوز ممكن يوريك تحذير أول مرة. اتأكد من البصمة، وبعدين اختر «مزيد من المعلومات» ثم «تشغيل على أي حال».</p></div>
@@ -386,6 +460,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap row">
@@ -429,6 +504,8 @@ function setLang(l){
   html.lang=l; html.dir=(l==='en')?'ltr':'rtl';
   document.getElementById('btn-ar').classList.toggle('on',l==='ar');
   document.getElementById('btn-en').classList.toggle('on',l==='en');
+  document.getElementById('btn-ar').setAttribute('aria-pressed',l==='ar');
+  document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
   document.title = (l==='en') ? 'Jazb — One link. We handle the rest.' : 'جَذب — رابط واحد… والباقي علينا';
   try{localStorage.setItem('jazb-lang',l)}catch(e){}
 }
