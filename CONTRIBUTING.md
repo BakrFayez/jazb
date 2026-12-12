@@ -28,4 +28,4 @@ npm run dist:win   # artifacts in release/
 
 ## Releases (maintainer)
 
-`npm run release` prepares a release; publish each platform’s artifacts with its `.blockmap` and channel file (`latest.yml`, `latest-linux.yml`, `latest-mac.yml`) to GitHub Releases — the built-in updater requires them. Android ships as its own `android-v<version>` release. Full procedure: `UPDATE-AR.md`.
+`npm run release` prepares a release; publish each platform’s artifacts with its `.blockmap` and channel file (`latest.yml`, `latest-linux.yml`, `latest-mac.yml`) to GitHub Releases — the built-in updater requires them. The desktop release stays Latest and carries all three channel files, because the desktop updater resolves its channel from the Latest release. Android ships as its own `android-v<version>` release, always created with `make_latest=false` so it never takes the Latest flag from the desktop release. Full procedure: `UPDATE-AR.md`.

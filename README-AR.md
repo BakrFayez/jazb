@@ -48,7 +48,7 @@ npm run dist:linux-win
 يُنتج electron-builder مجلد Windows x64 مع `signAndEditExecutable:false`، ثم يضيف resedit أيقونة ICO ذات 7 مقاسات وبيانات الناشر إلى PE، ويُنشئ makensis الأصلي المثبت العربي واختصارات سطح المكتب/ابدأ وإلغاء التثبيت. تُحفظ تنزيلات المستخدم عند إزالة البرنامج. `npm run dist:win` هو المسار الاعتيادي عبر electron-builder NSIS في بيئة Windows/Wine سليمة. الحزمة غير موقعة؛ واختُبر التثبيت والتشغيل والتحديث الداخلي من إصدار أقدم على جهاز Windows حقيقي في 2026-12-11.
 
 ## الاختبار
-راجع `evidence/REPORT-AR.md` وملفات JSON. الاختبارات تفتح Electron الحقيقي في Xvfb وتُنزّل ملفات حقيقية؛ ليست mockups. لإعادة الاختبار:
+راجع `evidence/REPORT-AR.md` (تقرير تسليم الإصدار 1.0.0، المؤرخ 10 ديسمبر 2026) وملفات JSON. الاختبارات تفتح Electron الحقيقي في Xvfb وتُنزّل ملفات حقيقية؛ ليست mockups. لإعادة الاختبار:
 ```
 python3 scripts/make-fixtures.py
 npm run build

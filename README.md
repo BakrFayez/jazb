@@ -27,7 +27,7 @@ More: [History](assets/screenshot-04-history.png) · [Settings](assets/screensho
 ## Features
 Video/audio formats, playlist selection, 1–5 concurrent downloads, resumable queue, searchable history, local conversion, dark/light themes and optional clipboard monitoring. Availability depends on the source.
 
-A built-in browser captures streams precisely when a direct download fails — parsed and ranked HLS/DASH/direct candidates, ads and popups blocked — and every download first offers a choice of Video or MP3 (audio only). Playlists download into a folder named after the playlist, and history shows each item's real thumbnail.
+A built-in browser captures streams precisely when a direct download fails — parsed and ranked HLS/DASH/direct candidates, ads and popups blocked — and every download first offers a choice of Video or MP3 (audio only). Playlists download into a folder named after the playlist, history shows each item's real thumbnail, and notifications run through a single on/off toggle in Settings.
 
 ## How it works
 Paste a link, select quality/format and destination, then download. The first launch needs internet to install yt-dlp, FFmpeg and FFprobe.
