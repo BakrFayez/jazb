@@ -837,8 +837,8 @@ final class DownloadManager: NSObject, ObservableObject {
 
         // In the current SDK, formatDescriptions bridges as [Any]; cast the
         // hints to CMFormatDescription explicitly.
-        let videoHint = videoTrack.formatDescriptions.first as? CMFormatDescription
-        let audioHint = audioTrack.formatDescriptions.first as? CMFormatDescription
+        let videoHint = videoTrack.formatDescriptions.first.map { $0 as! CMFormatDescription }
+        let audioHint = audioTrack.formatDescriptions.first.map { $0 as! CMFormatDescription }
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: nil,
                                             sourceFormatHint: videoHint)
         let audioInput = AVAssetWriterInput(mediaType: .audio, outputSettings: nil,
