@@ -67,10 +67,10 @@ enum MP3Encoder {
         lame_set_in_samplerate(lame, Int32(sampleRate))
         lame_set_num_channels(lame, Int32(channels))
         lame_set_brate(lame, Int32(bitrateKbps))
-        let mode = MPEG_mode(rawValue: channels == 1 ? 3 : 1)! // 3 = MONO, 1 = JOINT_STEREO (lame.h)
+        let mode = MPEG_mode(rawValue: channels == 1 ? 3 : 1) // 3 = MONO, 1 = JOINT_STEREO (lame.h)
         lame_set_mode(lame, mode)
         lame_set_quality(lame, 2)   // standard high-quality preset path
-        lame_set_VBR(lame, vbr_mode(rawValue: 0)!) // 0 = vbr_off // CBR 192 — predictable size/quality
+        lame_set_VBR(lame, vbr_mode(rawValue: 0)) // 0 = vbr_off // CBR 192 — predictable size/quality
         guard lame_init_params(lame) == 0 else { return nil }
 
         // --- Output file ----------------------------------------------------
