@@ -47,18 +47,26 @@ final class YouTubeEngine {
     }
 
     /// Public Innertube keys/identities shipped inside the official apps.
+    ///
+    /// MAINTENANCE: these client identities ROT. YouTube retires client
+    /// versions without notice; once retired, the player API answers
+    /// HTTP 400 and this engine silently declines to the browser fallback.
+    /// The pair below was verified live on 2026-12-20 (status OK, direct
+    /// URLs, no cipher) after the previous 19.09.x pair died exactly that
+    /// way. Re-verify and bump them periodically — a dead pair looks like
+    /// "the engine finds nothing", not like an error.
     private static let clients: [Client] = [
-        Client(name: "IOS", version: "19.09.3",
+        Client(name: "IOS", version: "20.10.4",
                key: "AIzaSyB-63vPrdThhKuerbB2N_l7Kwwcxj6yUAc",
-               userAgent: "com.google.ios.youtube/19.09.3 (iPhone16,2; U; CPU iOS 17_5_1 like Mac OS X;)",
+               userAgent: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_5 like Mac OS X;)",
                clientNumber: "5",
                extra: ["deviceMake": "Apple", "deviceModel": "iPhone16,2",
-                       "osName": "iPhone", "osVersion": "17.5.1.21F90"]),
-        Client(name: "ANDROID", version: "19.09.37",
+                       "osName": "iPhone", "osVersion": "18.5.22F76"]),
+        Client(name: "ANDROID", version: "20.10.38",
                key: "AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w",
-               userAgent: "com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip",
+               userAgent: "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip",
                clientNumber: "3",
-               extra: ["androidSdkVersion": 30])
+               extra: ["androidSdkVersion": 34])
     ]
 
     private let decipherer = SignatureDecipher()
@@ -156,7 +164,7 @@ final class YouTubeEngine {
             .filter { $0.hasVideo && $0.hasAudio && $0.mimeType.hasPrefix("video/mp4") }
             .sorted { $0.height > $1.height }
         for f in progressive {
-            candidates.append(makeCandidate(format: f, title: title, duration: duration))
+            candidates.append(makeCandidate(format: f, title: title, duration: duration, videoID: videoID))
         }
 
         // Adaptive pair — only when it beats the best progressive height.
@@ -176,6 +184,7 @@ final class YouTubeEngine {
                                     referer: "https://www.youtube.com/watch?v=\(videoID)")
             c.displayTitle = "\(video.qualityLabel ?? "\(video.height)p") MP4"
             c.audioCompanion = audioURL
+            c.thumbnailURL = Self.thumbnailURL(videoID: videoID)
             candidates.insert(c, at: 0)
         }
 
@@ -183,12 +192,18 @@ final class YouTubeEngine {
         return Result(title: title, candidates: Ranker.rank(candidates))
     }
 
-    private func makeCandidate(format f: Format, title: String, duration: Double?) -> StreamCandidate {
+    private func makeCandidate(format f: Format, title: String, duration: Double?, videoID: String) -> StreamCandidate {
         var c = StreamCandidate(url: f.url!, kind: .video, label: "youtube",
                                 priority: 4, duration: duration, transferSize: f.contentLength,
                                 referer: nil)
         c.displayTitle = "\(f.qualityLabel ?? "\(f.height)p") MP4"
+        c.thumbnailURL = Self.thumbnailURL(videoID: videoID)
         return c
+    }
+
+    /// The video's public thumbnail, used by the queue/history rows.
+    static func thumbnailURL(videoID: String) -> URL? {
+        URL(string: "https://i.ytimg.com/vi/\(videoID)/hqdefault.jpg")
     }
 
     /// Turns a raw API format into a usable one, resolving its URL —

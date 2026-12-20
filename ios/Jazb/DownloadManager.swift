@@ -15,6 +15,11 @@ struct ActiveDownload: Identifiable {
     var audioCompanion: URL? = nil
     /// Adaptive pair: the first leg's file, staged outside Downloads until the merge.
     var stagedFile: URL? = nil
+    /// Artwork for the content, carried into the history entry on completion.
+    var thumbnailURL: URL? = nil
+    /// L10n key explaining a failure, shown in the Queue while the failed
+    /// item stays visible (failures never become fake history entries).
+    var failureReasonKey: String? = nil
 }
 
 /// Downloads engine for iOS:
@@ -89,6 +94,7 @@ final class DownloadManager: NSObject, ObservableObject {
 
         var item = ActiveDownload(title: displayTitle, sourceURL: working.url, format: format, isHLS: false)
         item.audioCompanion = companion
+        item.thumbnailURL = candidate.thumbnailURL
         let task = fileSession.downloadTask(with: request)
         if let meta = try? JSONEncoder().encode(TaskMeta(title: displayTitle, format: format)) {
             task.taskDescription = String(data: meta, encoding: .utf8)
@@ -104,7 +110,8 @@ final class DownloadManager: NSObject, ObservableObject {
                                                            assetTitle: title,
                                                            assetArtworkData: nil,
                                                            options: nil) else { return }
-        let item = ActiveDownload(title: title, sourceURL: candidate.url, format: format, isHLS: true)
+        var item = ActiveDownload(title: title, sourceURL: candidate.url, format: format, isHLS: true)
+        item.thumbnailURL = candidate.thumbnailURL
         hlsTasks[item.id] = task
         DispatchQueue.main.async { self.active.append(item) }
         task.resume()
@@ -200,9 +207,19 @@ final class DownloadManager: NSObject, ObservableObject {
     /// when asked, records history and notifies. Adaptive pairs are handled
     /// leg by leg: the video leg is staged, the audio leg fetched under the
     /// same queue item, then both are merged into one MP4.
-    private func finishFileDownload(id: UUID, tempLocation: URL, suggestedName: String?) {
+    private func finishFileDownload(id: UUID, tempLocation: URL, suggestedName: String?, response: URLResponse?) {
         guard let idx = active.firstIndex(where: { $0.id == id }) else { return }
         var item = active[idx]
+
+        // Integrity gate, before anything is staged, moved or recorded:
+        // servers love answering a stream request with an HTML page (a
+        // login wall, an error page, the watch page itself). An HTML page
+        // is NOT a download — fail the item honestly, keep it visible in
+        // the Queue with the reason, and write no history entry.
+        if Self.isHTMLPayload(response: response, file: tempLocation) {
+            failInQueue(item: item, reasonKey: "error_html_page")
+            return
+        }
 
         // Pair, video leg finished: stage it and fetch the audio leg.
         if item.format == .video, let companion = item.audioCompanion {
@@ -307,12 +324,72 @@ final class DownloadManager: NSObject, ObservableObject {
                         fileName: m4a.lastPathComponent, kind: .audio, status: .completed,
                         fileSize: self.fileSize(m4a), note: "note_mp3_fallback"))
                 } else {
-                    self.complete(item: item, entry: HistoryEntry(
-                        title: item.title, sourceURL: item.sourceURL.absoluteString,
-                        fileName: file.lastPathComponent, kind: Resolver.kind(for: item.sourceURL),
-                        status: .completed, fileSize: self.fileSize(file), note: "note_audio_failed"))
+                    // "Kept the original" is only honest when the original
+                    // is verified real media. Anything else (an error page
+                    // or payload that slipped through) is a failure: the
+                    // file is deleted and the item stays failed in Queue.
+                    self.verifyIsMedia(file) { isMedia in
+                        if isMedia {
+                            self.complete(item: item, entry: HistoryEntry(
+                                title: item.title, sourceURL: item.sourceURL.absoluteString,
+                                fileName: file.lastPathComponent, kind: Resolver.kind(for: item.sourceURL),
+                                status: .completed, fileSize: self.fileSize(file), note: "note_audio_failed"))
+                        } else {
+                            try? FileManager.default.removeItem(at: file)
+                            self.failInQueue(item: item, reasonKey: "error_not_media")
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    /// True when what arrived is an HTML page, not media: either the HTTP
+    /// response says so (Content-Type), or the payload itself starts with
+    /// an HTML doctype/root tag (some servers lie about Content-Type, so
+    /// the bytes get the final word).
+    private static func isHTMLPayload(response: URLResponse?, file: URL) -> Bool {
+        if let mime = (response as? HTTPURLResponse)?.mimeType?.lowercased(),
+           mime == "text/html" || mime == "application/xhtml+xml" {
+            return true
+        }
+        guard let handle = try? FileHandle(forReadingFrom: file) else { return false }
+        defer { try? handle.close() }
+        guard let data = try? handle.read(upToCount: 512), !data.isEmpty else { return false }
+        var text = String(decoding: data, as: UTF8.self).lowercased()
+        text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if text.hasPrefix("\u{FEFF}") { text.removeFirst() }
+        return text.hasPrefix("<!doctype") || text.hasPrefix("<html")
+    }
+
+    /// Fails a download in place: the item STAYS in the Queue in a failed
+    /// state with a short reason (the user dismisses it with Delete), any
+    /// staged pair files are cleaned up, and NO history entry is written —
+    /// a failed download must never be recorded as a success.
+    private func failInQueue(item: ActiveDownload, reasonKey: String) {
+        if let staged = item.stagedFile {
+            try? FileManager.default.removeItem(at: staged.deletingLastPathComponent())
+        }
+        fileTasks[item.id] = nil
+        hlsTasks[item.id] = nil
+        resumeData[item.id] = nil
+        update(item.id) {
+            $0.status = .failed
+            $0.failureReasonKey = reasonKey
+            $0.stagedFile = nil
+            $0.audioCompanion = nil
+        }
+    }
+
+    /// Real-media check used before an audio job may "keep the original":
+    /// the file must actually contain an audio or video track. An HTML
+    /// page or error payload has neither and fails instead of being kept.
+    private func verifyIsMedia(_ file: URL, completion: @escaping (Bool) -> Void) {
+        let asset = AVURLAsset(url: file)
+        Task {
+            let audio = (try? await asset.loadTracks(withMediaType: .audio)) ?? []
+            let video = (try? await asset.loadTracks(withMediaType: .video)) ?? []
+            completion(!audio.isEmpty || !video.isEmpty)
         }
     }
 
@@ -455,6 +532,10 @@ final class DownloadManager: NSObject, ObservableObject {
     }
 
     private func complete(item: ActiveDownload, entry: HistoryEntry) {
+        var entry = entry
+        if entry.thumbnailURL == nil {
+            entry.thumbnailURL = item.thumbnailURL?.absoluteString
+        }
         DispatchQueue.main.async {
             self.active.removeAll { $0.id == item.id }
             self.historyStore?.add(entry)
@@ -501,7 +582,9 @@ extension DownloadManager: URLSessionDownloadDelegate {
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         guard let id = id(for: downloadTask) else { return }
         // The temp file is deleted when this method returns — move it now.
-        finishFileDownload(id: id, tempLocation: location, suggestedName: downloadTask.response?.suggestedFilename)
+        finishFileDownload(id: id, tempLocation: location,
+                           suggestedName: downloadTask.response?.suggestedFilename,
+                           response: downloadTask.response)
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,

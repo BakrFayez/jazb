@@ -3,7 +3,7 @@ import UIKit
 
 /// Paste-a-link flow: direct media links resolve instantly; page links go
 /// through the hidden-webview resolver. Picking a candidate asks the family
-/// question — Video, or Audio only (M4A on iOS).
+/// question — Video, or MP3 (audio only).
 struct NewDownloadView: View {
     @EnvironmentObject var language: LanguageManager
     @EnvironmentObject var downloads: DownloadManager
@@ -32,6 +32,10 @@ struct NewDownloadView: View {
                         }
                         .font(AppFont.font(size: 14, weight: .semibold))
                         .foregroundColor(.jazbGold)
+                        // Never let the text field squeeze the button out
+                        // of view (in RTL it was clipped inside the field).
+                        .fixedSize(horizontal: true, vertical: false)
+                        .layoutPriority(1)
                     }
                     Button {
                         Task { await resolve() }
@@ -55,22 +59,14 @@ struct NewDownloadView: View {
                 if let errorKey {
                     Text(language.t(errorKey))
                         .font(AppFont.body(14))
-                        .foregroundColor(.jazbSecondary)
+                        .foregroundColor(errorKey == "nothing_downloadable" ? .jazbGold : .jazbSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 24)
                         .padding(.top, 28)
-                    if errorKey == "nothing_found" {
-                        Text(language.t("open_in_browser_hint"))
-                            .font(AppFont.caption(13))
-                            .foregroundColor(.jazbGold)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 24)
-                            .padding(.top, 6)
-                    }
                     Spacer()
                 } else if candidates.isEmpty {
                     Spacer()
-                    JazbMark(size: 76)
+                    JazbMark(size: 44)
                     Spacer()
                 } else {
                     List {
@@ -118,13 +114,17 @@ struct NewDownloadView: View {
             candidates = yt.candidates
             return
         }
-        let found = await resolver.resolve(url)
+        let page = await resolver.resolve(url)
         isResolving = false
-        pageTitle = url.host ?? ""
-        if found.isEmpty {
-            errorKey = "nothing_found"
+        // The resolved content title (og:title / document title) — never
+        // the bare host. Host only survives as the row subtitle.
+        pageTitle = page.title
+        if page.candidates.isEmpty {
+            // Honest empty state: the resolver only ever returns real
+            // media, so "nothing found" means exactly that.
+            errorKey = "nothing_downloadable"
         } else {
-            candidates = found
+            candidates = page.candidates
         }
     }
 

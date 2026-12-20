@@ -2,6 +2,16 @@ import Foundation
 import WebKit
 import UIKit
 
+/// What a page resolution produced: the page's real title (og:title,
+/// falling back to the document title), its artwork (og:image), and the
+/// verified media candidates. All three may be empty/nil — an empty
+/// candidate list is an honest result, never padded with fakes.
+struct PageResult {
+    var title: String = ""
+    var thumbnailURL: URL? = nil
+    var candidates: [StreamCandidate] = []
+}
+
 /// Paste-a-link resolution, the iOS way: there is no yt-dlp on iOS, so a
 /// hidden WKWebView loads the page and injected JavaScript extracts the
 /// stream candidates the page itself exposes (Open Graph / Twitter player
@@ -13,7 +23,7 @@ final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
     static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
 
     private var webView: WKWebView?
-    private var continuation: CheckedContinuation<[StreamCandidate], Never>?
+    private var continuation: CheckedContinuation<PageResult, Never>?
     private var finished = false
     private var pageURL: URL?
 
@@ -31,12 +41,36 @@ final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
         }
     }
 
-    func resolve(_ url: URL) async -> [StreamCandidate] {
+    /// Honesty gate, applied to every candidate the page exposes: only real
+    /// media is ever offered. The page's own URL is never a candidate (a
+    /// watch page is not a file), blob:/data: pseudo-URLs cannot be
+    /// downloaded, anything without a media extension or a manifest
+    /// extension is dropped, and UUID/garbage-named items are dropped
+    /// unless they are manifests (signed CDN segment URLs are plumbing,
+    /// not content the user asked for).
+    nonisolated static func isRealMediaCandidate(_ url: URL, pageURL: URL?) -> Bool {
+        guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else { return false }
+        if let pageURL, url.absoluteString == pageURL.absoluteString { return false }
+        let ext = url.pathExtension.lowercased()
+        guard mediaExtensions.contains(ext) else { return false }
+        if ext != "m3u8" && ext != "mpd" {
+            let stem = url.deletingPathExtension().lastPathComponent.lowercased()
+            let hex = CharacterSet(charactersIn: "0123456789abcdef-")
+            if stem.count >= 32, stem.unicodeScalars.allSatisfy({ hex.contains($0) }) { return false }
+        }
+        return true
+    }
+
+    func resolve(_ url: URL) async -> PageResult {
         if Self.isDirectMedia(url) {
             var c = StreamCandidate(url: url, kind: Self.kind(for: url), label: url.lastPathComponent, priority: 5)
             c.isMainContent = true
-            return [c]
+            return PageResult(title: url.lastPathComponent, candidates: [c])
         }
+        // Never stack hidden webviews: a resolve that is somehow still in
+        // flight is finished (and its webview torn down) before a new one.
+        if !finished, continuation != nil { finish(with: PageResult()) }
+        tearDownWebView()
         pageURL = url
         return await withCheckedContinuation { cont in
             continuation = cont
@@ -58,7 +92,9 @@ final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
             wv.load(URLRequest(url: url))
             Task { [weak self] in
                 try? await Task.sleep(nanoseconds: 25_000_000_000)
-                self?.finish(with: [])
+                // Timeout path: finish() tears the hidden webview down, so
+                // nothing of the resolver stays in the window afterwards.
+                self?.finish(with: PageResult())
             }
         }
     }
@@ -74,11 +110,11 @@ final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-        finish(with: [])
+        finish(with: PageResult())
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        finish(with: [])
+        finish(with: PageResult())
     }
 
     // MARK: - Extraction
@@ -88,36 +124,55 @@ final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
         let js = Self.extractionJS
         wv.evaluateJavaScript(js) { [weak self] result, _ in
             guard let self else { return }
-            var candidates: [StreamCandidate] = []
+            var page = PageResult()
             if let json = result as? String,
                let data = json.data(using: .utf8),
-               let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let raw = parsed["candidates"] as? [[String: Any]] {
-                for item in raw {
+               let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                page.title = (parsed["title"] as? String ?? "")
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                if let image = parsed["image"] as? String, !image.isEmpty {
+                    page.thumbnailURL = URL(string: image)
+                }
+                for item in (parsed["candidates"] as? [[String: Any]]) ?? [] {
                     guard let s = item["url"] as? String, let u = URL(string: s) else { continue }
+                    // Honesty gate: only real media survives — the page
+                    // itself and non-media URLs never become candidates.
+                    guard Self.isRealMediaCandidate(u, pageURL: self.pageURL) else { continue }
                     let source = item["source"] as? String ?? "media"
                     let priority = ["og", "twitter"].contains(source) ? 3 : (source == "jsonld" ? 2 : 1)
-                    candidates.append(StreamCandidate(
+                    var candidate = StreamCandidate(
                         url: u,
                         kind: Self.kind(for: u),
                         label: source,
                         priority: priority,
                         referer: self.pageURL?.absoluteString
-                    ))
+                    )
+                    candidate.thumbnailURL = page.thumbnailURL
+                    page.candidates.append(candidate)
                 }
             }
-            self.finish(with: Ranker.rank(candidates))
+            page.candidates = Ranker.rank(page.candidates)
+            self.finish(with: page)
         }
     }
 
-    private func finish(with candidates: [StreamCandidate]) {
+    private func finish(with result: PageResult) {
         guard !finished else { return }
         finished = true
+        tearDownWebView()
+        continuation?.resume(returning: result)
+        continuation = nil
+    }
+
+    /// The hidden resolver webview lives in the key window (above every
+    /// tab) while a page loads, so teardown is unconditional: stop, detach
+    /// the delegate, and remove it from its superview. Called on finish,
+    /// on timeout (via finish), on failure, and before any new resolve.
+    private func tearDownWebView() {
+        webView?.navigationDelegate = nil
         webView?.stopLoading()
         webView?.removeFromSuperview()
         webView = nil
-        continuation?.resume(returning: candidates)
-        continuation = nil
     }
 
     /// Runs in the page; returns a JSON string of every candidate the page exposes.
@@ -150,7 +205,13 @@ final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
         if (m.currentSrc || m.src) add(m.currentSrc || m.src, 'media');
         m.querySelectorAll('source').forEach(function(s) { if (s.src) add(s.src, 'media'); });
       });
-      return JSON.stringify({title: document.title, candidates: out});
+      const ogt = document.querySelector('meta[property="og:title"]');
+      const ogi = document.querySelector('meta[property="og:image"]');
+      return JSON.stringify({
+        title: (ogt && ogt.content) || document.title || '',
+        image: (ogi && ogi.content) || '',
+        candidates: out
+      });
     })()
     """
 }

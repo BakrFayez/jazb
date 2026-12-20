@@ -29,6 +29,9 @@ struct StreamCandidate: Identifiable {
     /// downloads it after the video leg and merges both into one MP4;
     /// for "MP3 — audio only" it downloads the companion alone.
     var audioCompanion: URL? = nil
+    /// Artwork for the content (YouTube thumbnail, or the page's og:image),
+    /// carried into the history entry when the download completes.
+    var thumbnailURL: URL? = nil
 
     /// Very short items are almost never the requested content.
     var possibleAd: Bool {
@@ -72,7 +75,7 @@ enum Ranker {
 
 enum DownloadFormat: String, Codable {
     case video
-    case audioOnly   // exported as M4A on iOS — never labelled MP3
+    case audioOnly   // encoded to a real MP3 by the bundled LAME pipeline (MP3Encoder)
 }
 
 enum DownloadStatus: String, Codable {
@@ -99,6 +102,9 @@ struct HistoryEntry: Identifiable, Codable {
     var fileSize: Int64 = 0
     /// L10n key of an explanatory note (e.g. "note_playable_only"), if any.
     var note: String? = nil
+    /// Remote artwork URL (YouTube thumbnail / og:image), if the source
+    /// exposed one. Optional so history files written by 1.0 still decode.
+    var thumbnailURL: String? = nil
 
     var fileURL: URL? {
         if let fileName { return AppFiles.downloadsDir.appendingPathComponent(fileName) }

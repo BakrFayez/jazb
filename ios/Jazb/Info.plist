@@ -22,6 +22,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Without a launch screen iOS runs the app at a legacy scaled
+	     resolution (letterboxed); this is what makes the app full-screen. -->
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
 	<!-- Downloads live in Documents/Downloads; expose them in the Files app. -->
 	<key>UIFileSharingEnabled</key>
 	<true/>

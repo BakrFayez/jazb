@@ -26,6 +26,7 @@
 		CC0000000000000000000011 /* YouTubeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000012 /* YouTubeEngine.swift */; };
 		CC0000000000000000000012 /* SignatureDecipher.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* SignatureDecipher.swift */; };
 		CC0000000000000000000013 /* libmp3lame.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* libmp3lame.a */; };
+		CC0000000000000000000014 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000016 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +51,7 @@
 		BB0000000000000000000013 /* SignatureDecipher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureDecipher.swift; sourceTree = "<group>"; };
 		BB0000000000000000000014 /* Jazb-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Jazb-Bridging-Header.h"; sourceTree = "<group>"; };
 		BB0000000000000000000015 /* libmp3lame.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "Vendor/lame/lib/libmp3lame.a"; sourceTree = "<group>"; };
+		BB0000000000000000000016 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		AA0000000000000000000005 /* Jazb.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jazb.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -97,6 +99,7 @@
 				BB0000000000000000000014 /* Jazb-Bridging-Header.h */,
 				BB000000000000000000000F /* Assets.xcassets */,
 				BB0000000000000000000010 /* Info.plist */,
+				BB0000000000000000000016 /* LaunchScreen.storyboard */,
 			);
 			path = Jazb;
 			sourceTree = "<group>";
@@ -170,6 +173,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CC000000000000000000000F /* Assets.xcassets in Resources */,
+				CC0000000000000000000014 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,7 +267,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/Vendor/lame/lib",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bakrdev.jazb;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -292,7 +296,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/Vendor/lame/lib",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bakrdev.jazb;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;

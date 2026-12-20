@@ -1,10 +1,10 @@
-# Jazb for iOS (1.0)
+# Jazb for iOS (1.0.1)
 
 A native SwiftUI app — same identity, screens and flow as the other Jazb
 versions (New Download, Queue, History, Built-in Browser, Settings, About),
 with an engine designed for what iOS actually allows.
 
-- Bundle ID `com.bakrdev.jazb` · version 1.0 (build 1) · iOS 16.0+ · Swift 5
+- Bundle ID `com.bakrdev.jazb` · version 1.0.1 (build 1) · iOS 16.0+ · Swift 5
 - No third-party Swift dependencies. The one bundled C library is
   **libmp3lame** (LAME 3.100, LGPL — see "Real MP3" below), built by CI.
 - Arabic by default with an English toggle in Settings and real RTL/LTR
@@ -15,7 +15,7 @@ with an engine designed for what iOS actually allows.
 ## Build route
 
 The IPA is built by GitHub Actions on a macOS runner and published,
-**unsigned**, on the `ios-v1.0` release. The workflow (`ios-ipa.yml`, to be
+**unsigned**, on the `ios-v1.0.1` release. The workflow (`ios-ipa.yml`, to be
 placed at `.github/workflows/ios-ipa.yml`) is manual-dispatch and:
 
 1. Builds **libmp3lame 3.100** from the pinned source tarball
@@ -30,8 +30,8 @@ placed at `.github/workflows/ios-ipa.yml`) is manual-dispatch and:
    the AppIcon appiconset.
 4. Runs `xcodebuild` for a generic iOS device with
    `CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO`.
-5. Packages `Payload/` into `Jazb-iOS-1.0-unsigned.ipa`, uploads it as a
-   workflow artifact, and publishes it on the `ios-v1.0` release with
+5. Packages `Payload/` into `Jazb-iOS-1.0.1-unsigned.ipa`, uploads it as a
+   workflow artifact, and publishes it on the `ios-v1.0.1` release with
    `--latest=false` — the desktop release keeps the Latest flag, exactly
    like the `android-v*` rule.
 
@@ -93,6 +93,16 @@ client identities, and reads `streamingData`:
 YouTube changes its server behavior without notice; this engine is
 best-effort by design and the browser fallback always remains.
 
+**Client identities rot.** The Innertube client versions hardcoded in
+`YouTubeEngine.swift` are retired by YouTube without notice; once a pair
+is retired the player API answers HTTP 400, the engine declines, and the
+app quietly falls back to the browser — which looks like "the engine
+finds nothing", not like an error. The original 19.09.x pair died
+exactly this way and was replaced for 1.0.1 with IOS 20.10.4 /
+ANDROID 20.10.38 (verified live against real videos on 2026-12-20:
+status OK, direct URLs, no cipher). Re-verify the pair periodically and
+bump the versions when they start failing.
+
 ### Downloads
 - Direct files: background `URLSession` → `Documents/Downloads`
   (visible in the Files app), with progress, pause/resume where
@@ -118,9 +128,18 @@ MP3-extracted on iOS; the history entry then keeps the original file and
 says so.
 
 ### History
-Completed items with thumbnails (generated from the video file itself,
-or the gold-on-black mark), stored in Documents, deletable together with
-their files, and persisted as JSON in Application Support.
+Completed items show the content's real title (never the bare host,
+which appears as a subtitle) and real artwork — the YouTube thumbnail
+or the page's og:image, disk-cached — falling back to a frame generated
+from the video file itself, and only then to the gold-on-black mark.
+Items are stored in Documents, deletable together with their files, and
+persisted as JSON in Application Support.
+
+Downloads are integrity-checked: if a server answers a stream request
+with an HTML page, the download **fails** — the item stays in the Queue
+in a failed state with the reason, the payload is deleted, and no
+history entry is written. A 1.0 bug recorded such pages (~155 KB of
+HTML) as completed downloads; 1.0.1 makes that impossible.
 
 ## Licensing note
 

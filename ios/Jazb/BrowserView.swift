@@ -9,11 +9,15 @@ import WebKit
 final class BrowserManager: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
     @Published var candidates: [StreamCandidate] = []
     @Published var currentURL: URL?
+    @Published var pageTitle: String = ""
     @Published var isLoading = false
 
     let webView: WKWebView
     private var pollTimer: Timer?
     private var found: [String: StreamCandidate] = [:]
+    /// The current page's og:image, stamped onto its candidates so history
+    /// rows can show real artwork.
+    private var pageImageURL: URL?
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -63,6 +67,7 @@ final class BrowserManager: NSObject, ObservableObject, WKNavigationDelegate, WK
                 if self.found[s] == nil {
                     var c = StreamCandidate(url: u, kind: Resolver.kind(for: u), label: "browser",
                                             priority: 1, referer: self.currentURL?.absoluteString)
+                    c.thumbnailURL = self.pageImageURL
                     c.duration = item["duration"] as? Double
                     if let size = item["transferSize"] as? Int64, size > 0 { c.transferSize = size }
                     self.found[s] = c
@@ -76,8 +81,10 @@ final class BrowserManager: NSObject, ObservableObject, WKNavigationDelegate, WK
     private func addCandidate(_ url: URL) {
         let key = url.absoluteString
         guard found[key] == nil else { return }
-        found[key] = StreamCandidate(url: url, kind: Resolver.kind(for: url), label: "browser",
-                                     priority: 1, referer: currentURL?.absoluteString)
+        var c = StreamCandidate(url: url, kind: Resolver.kind(for: url), label: "browser",
+                                priority: 1, referer: currentURL?.absoluteString)
+        c.thumbnailURL = pageImageURL
+        found[key] = c
         publish()
     }
 
@@ -110,7 +117,13 @@ final class BrowserManager: NSObject, ObservableObject, WKNavigationDelegate, WK
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         currentURL = webView.url
+        pageTitle = webView.title ?? ""
         isLoading = false
+        webView.evaluateJavaScript("document.querySelector('meta[property=\"og:image\"]')?.content || ''") { [weak self] result, _ in
+            if let s = result as? String, !s.isEmpty {
+                self?.pageImageURL = URL(string: s)
+            }
+        }
         poll()
     }
 
@@ -264,9 +277,12 @@ struct BrowserScreen: View {
 
     private func startSelected(_ format: DownloadFormat) {
         guard let candidate = selected else { return }
-        downloads.start(candidate: candidate,
-                        title: browser.currentURL?.host ?? candidate.url.lastPathComponent,
-                        format: format)
+        // The page's real title when known; the host is only the fallback
+        // (and still shows as the row subtitle in Queue/History).
+        let title = browser.pageTitle.isEmpty
+            ? (candidate.displayTitle ?? candidate.url.lastPathComponent)
+            : browser.pageTitle
+        downloads.start(candidate: candidate, title: title, format: format)
         selected = nil
         showMedia = false
     }
@@ -298,6 +314,11 @@ struct CandidateRow: View {
                     }
                     if let d = candidate.duration, d > 0 {
                         Text(DurationFormatter.string(from: d))
+                            .font(AppFont.caption())
+                            .foregroundColor(.jazbSecondary)
+                    }
+                    if let size = candidate.transferSize, size > 0 {
+                        Text(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))
                             .font(AppFont.caption())
                             .foregroundColor(.jazbSecondary)
                     }

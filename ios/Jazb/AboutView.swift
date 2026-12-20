@@ -1,9 +1,14 @@
 import SwiftUI
 
-/// About — the family's standard screen: identity, the "Version 1.0" pill,
-/// the developer credit, and exactly one GitHub link.
+/// About — the family's standard screen: identity, the version pill (read
+/// from the bundle's marketing version, never hard-coded), the developer
+/// credit, and exactly one GitHub link.
 struct AboutView: View {
     @EnvironmentObject var language: LanguageManager
+
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    }
 
     var body: some View {
         ScrollView {
@@ -20,7 +25,7 @@ struct AboutView: View {
                     .foregroundColor(.jazbSecondary)
                     .multilineTextAlignment(.center)
 
-                Text("\(language.t("version")) 1.0")
+                Text("\(language.t("version")) \(appVersion)")
                     .font(AppFont.font(size: 13, weight: .semibold))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 5)
