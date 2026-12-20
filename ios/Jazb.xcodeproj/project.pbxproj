@@ -1,0 +1,326 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CC0000000000000000000001 /* JazbApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* JazbApp.swift */; };
+		CC0000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* ContentView.swift */; };
+		CC0000000000000000000003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* Models.swift */; };
+		CC0000000000000000000004 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* L10n.swift */; };
+		CC0000000000000000000005 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* Theme.swift */; };
+		CC0000000000000000000006 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* Stores.swift */; };
+		CC0000000000000000000007 /* Resolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* Resolver.swift */; };
+		CC0000000000000000000008 /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* DownloadManager.swift */; };
+		CC0000000000000000000009 /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* BrowserView.swift */; };
+		CC000000000000000000000A /* NewDownloadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000A /* NewDownloadView.swift */; };
+		CC000000000000000000000B /* QueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000B /* QueueView.swift */; };
+		CC000000000000000000000C /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000C /* HistoryView.swift */; };
+		CC000000000000000000000D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000D /* SettingsView.swift */; };
+		CC000000000000000000000E /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000E /* AboutView.swift */; };
+		CC000000000000000000000F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000F /* Assets.xcassets */; };
+		CC0000000000000000000010 /* MP3Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* MP3Encoder.swift */; };
+		CC0000000000000000000011 /* YouTubeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000012 /* YouTubeEngine.swift */; };
+		CC0000000000000000000012 /* SignatureDecipher.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* SignatureDecipher.swift */; };
+		CC0000000000000000000013 /* libmp3lame.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* libmp3lame.a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB0000000000000000000001 /* JazbApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JazbApp.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* Stores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stores.swift; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* Resolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Resolver.swift; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
+		BB000000000000000000000A /* NewDownloadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDownloadView.swift; sourceTree = "<group>"; };
+		BB000000000000000000000B /* QueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueView.swift; sourceTree = "<group>"; };
+		BB000000000000000000000C /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		BB000000000000000000000D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BB000000000000000000000E /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		BB000000000000000000000F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BB0000000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000000000000000000011 /* MP3Encoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP3Encoder.swift; sourceTree = "<group>"; };
+		BB0000000000000000000012 /* YouTubeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeEngine.swift; sourceTree = "<group>"; };
+		BB0000000000000000000013 /* SignatureDecipher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureDecipher.swift; sourceTree = "<group>"; };
+		BB0000000000000000000014 /* Jazb-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Jazb-Bridging-Header.h"; sourceTree = "<group>"; };
+		BB0000000000000000000015 /* libmp3lame.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "Vendor/lame/lib/libmp3lame.a"; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* Jazb.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jazb.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA000000000000000000000E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000013 /* libmp3lame.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000003 /* Jazb */,
+				AA0000000000000000000004 /* Products */,
+				BB0000000000000000000015 /* libmp3lame.a */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000003 /* Jazb */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000001 /* JazbApp.swift */,
+				BB0000000000000000000002 /* ContentView.swift */,
+				BB0000000000000000000003 /* Models.swift */,
+				BB0000000000000000000004 /* L10n.swift */,
+				BB0000000000000000000005 /* Theme.swift */,
+				BB0000000000000000000006 /* Stores.swift */,
+				BB0000000000000000000007 /* Resolver.swift */,
+				BB0000000000000000000008 /* DownloadManager.swift */,
+				BB0000000000000000000009 /* BrowserView.swift */,
+				BB000000000000000000000A /* NewDownloadView.swift */,
+				BB000000000000000000000B /* QueueView.swift */,
+				BB000000000000000000000C /* HistoryView.swift */,
+				BB000000000000000000000D /* SettingsView.swift */,
+				BB000000000000000000000E /* AboutView.swift */,
+				BB0000000000000000000011 /* MP3Encoder.swift */,
+				BB0000000000000000000012 /* YouTubeEngine.swift */,
+				BB0000000000000000000013 /* SignatureDecipher.swift */,
+				BB0000000000000000000014 /* Jazb-Bridging-Header.h */,
+				BB000000000000000000000F /* Assets.xcassets */,
+				BB0000000000000000000010 /* Info.plist */,
+			);
+			path = Jazb;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000005 /* Jazb.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000006 /* Jazb */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000008 /* Build configuration list for PBXNativeTarget "Jazb" */;
+			buildPhases = (
+				AA000000000000000000000D /* Sources */,
+				AA000000000000000000000E /* Frameworks */,
+				AA000000000000000000000F /* Resources */,
+				AA0000000000000000000010 /* Copy Cairo fonts (if present) */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Jazb;
+			productName = Jazb;
+			productReference = AA0000000000000000000005 /* Jazb.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1430;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					AA0000000000000000000006 = {
+						CreatedOnToolsVersion = 14.3;
+					};
+				};
+			};
+			buildConfigurationList = AA0000000000000000000007 /* Build configuration list for PBXProject "Jazb" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ar,
+				Base,
+			);
+			mainGroup = AA0000000000000000000002;
+			productRefGroup = AA0000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000000000000006 /* Jazb */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA000000000000000000000F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC000000000000000000000F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AA0000000000000000000010 /* Copy Cairo fonts (if present) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Cairo fonts (if present)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ -d \"$SRCROOT/Jazb/Fonts\" ]; then\n  for f in \"$SRCROOT\"/Jazb/Fonts/*.ttf \"$SRCROOT\"/Jazb/Fonts/*.otf; do\n    [ -f \"$f\" ] && cp \"$f\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\n  done\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA000000000000000000000D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000001 /* JazbApp.swift in Sources */,
+				CC0000000000000000000002 /* ContentView.swift in Sources */,
+				CC0000000000000000000003 /* Models.swift in Sources */,
+				CC0000000000000000000004 /* L10n.swift in Sources */,
+				CC0000000000000000000005 /* Theme.swift in Sources */,
+				CC0000000000000000000006 /* Stores.swift in Sources */,
+				CC0000000000000000000007 /* Resolver.swift in Sources */,
+				CC0000000000000000000008 /* DownloadManager.swift in Sources */,
+				CC0000000000000000000009 /* BrowserView.swift in Sources */,
+				CC000000000000000000000A /* NewDownloadView.swift in Sources */,
+				CC000000000000000000000B /* QueueView.swift in Sources */,
+				CC000000000000000000000C /* HistoryView.swift in Sources */,
+				CC000000000000000000000D /* SettingsView.swift in Sources */,
+				CC000000000000000000000E /* AboutView.swift in Sources */,
+				CC0000000000000000000010 /* MP3Encoder.swift in Sources */,
+				CC0000000000000000000011 /* YouTubeEngine.swift in Sources */,
+				CC0000000000000000000012 /* SignatureDecipher.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		AA000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AA000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/lame/include";
+				INFOPLIST_FILE = Jazb/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Vendor/lame/lib",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakrdev.jazb;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Jazb/Jazb-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA000000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/lame/include";
+				INFOPLIST_FILE = Jazb/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Vendor/lame/lib",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bakrdev.jazb;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Jazb/Jazb-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0000000000000000000007 /* Build configuration list for PBXProject "Jazb" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000009 /* Debug */,
+				AA000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000008 /* Build configuration list for PBXNativeTarget "Jazb" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000000B /* Debug */,
+				AA000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0000000000000000000001 /* Project object */;
+}
