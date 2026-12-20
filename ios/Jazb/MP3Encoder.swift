@@ -67,10 +67,10 @@ enum MP3Encoder {
         lame_set_in_samplerate(lame, Int32(sampleRate))
         lame_set_num_channels(lame, Int32(channels))
         lame_set_brate(lame, Int32(bitrateKbps))
-        let mode: MPEG_mode = channels == 1 ? .MONO : .JOINT_STEREO
+        let mode = MPEG_mode(rawValue: channels == 1 ? 3 : 1)! // 3 = MONO, 1 = JOINT_STEREO (lame.h)
         lame_set_mode(lame, mode)
         lame_set_quality(lame, 2)   // standard high-quality preset path
-        lame_set_VBR(lame, .vbr_off) // CBR 192 — predictable size/quality
+        lame_set_VBR(lame, vbr_mode(rawValue: 0)!) // 0 = vbr_off // CBR 192 — predictable size/quality
         guard lame_init_params(lame) == 0 else { return nil }
 
         // --- Output file ----------------------------------------------------
@@ -103,7 +103,7 @@ enum MP3Encoder {
             if perChannel == 0 { continue }
             let needed = Int(Double(perChannel) * 1.25) + 7200
             if mp3Buffer.count < needed { mp3Buffer = [UInt8](repeating: 0, count: needed) }
-            let written = bytes.withUnsafeBytes { raw -> Int32 in
+            let written = bytes.withUnsafeMutableBytes { raw -> Int32 in
                 let pcm = raw.bindMemory(to: Int16.self)
                 return lame_encode_buffer_interleaved(
                     lame, pcm.baseAddress, Int32(perChannel),

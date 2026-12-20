@@ -8,7 +8,7 @@ import UIKit
 /// meta tags, media elements, JSON-LD contentUrl). Direct media links
 /// resolve immediately without any webview.
 @MainActor
-final class Resolver: NSObject, WKNavigationDelegate {
+final class Resolver: NSObject, ObservableObject, WKNavigationDelegate {
     static let mediaExtensions: Set<String> = ["mp4", "webm", "mov", "m4v", "mp3", "m4a", "aac", "ogg", "m3u8", "mpd"]
     static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
 
@@ -22,7 +22,7 @@ final class Resolver: NSObject, WKNavigationDelegate {
         mediaExtensions.contains(url.pathExtension.lowercased())
     }
 
-    static func kind(for url: URL) -> MediaKind {
+    nonisolated static func kind(for url: URL) -> MediaKind {
         switch url.pathExtension.lowercased() {
         case "m3u8", "mpd": return .manifest
         case "mp3", "m4a", "aac", "ogg": return .audio
