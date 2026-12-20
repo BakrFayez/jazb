@@ -835,10 +835,14 @@ final class DownloadManager: NSObject, ObservableObject {
         videoReader.add(videoOutput)
         audioReader.add(audioOutput)
 
+        // In the current SDK, formatDescriptions bridges as [Any]; cast the
+        // hints to CMFormatDescription explicitly.
+        let videoHint = videoTrack.formatDescriptions.first as? CMFormatDescription
+        let audioHint = audioTrack.formatDescriptions.first as? CMFormatDescription
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: nil,
-                                            sourceFormatHint: videoTrack.formatDescriptions.first)
+                                            sourceFormatHint: videoHint)
         let audioInput = AVAssetWriterInput(mediaType: .audio, outputSettings: nil,
-                                            sourceFormatHint: audioTrack.formatDescriptions.first)
+                                            sourceFormatHint: audioHint)
         videoInput.expectsMediaDataInRealTime = false
         audioInput.expectsMediaDataInRealTime = false
         guard writer.canAdd(videoInput), writer.canAdd(audioInput) else { return false }
