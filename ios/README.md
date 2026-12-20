@@ -1,10 +1,10 @@
-# Jazb for iOS (1.0.1)
+# Jazb for iOS (1.0.2)
 
 A native SwiftUI app — same identity, screens and flow as the other Jazb
 versions (New Download, Queue, History, Built-in Browser, Settings, About),
 with an engine designed for what iOS actually allows.
 
-- Bundle ID `com.bakrdev.jazb` · version 1.0.1 (build 1) · iOS 16.0+ · Swift 5
+- Bundle ID `com.bakrdev.jazb` · version 1.0.2 (build 1) · iOS 16.0+ · Swift 5
 - No third-party Swift dependencies. The one bundled C library is
   **libmp3lame** (LAME 3.100, LGPL — see "Real MP3" below), built by CI.
 - Arabic by default with an English toggle in Settings and real RTL/LTR
@@ -15,7 +15,7 @@ with an engine designed for what iOS actually allows.
 ## Build route
 
 The IPA is built by GitHub Actions on a macOS runner and published,
-**unsigned**, on the `ios-v1.0.1` release. The workflow (`ios-ipa.yml`, to be
+**unsigned**, on the `ios-v1.0.2` release. The workflow (`ios-ipa.yml`, to be
 placed at `.github/workflows/ios-ipa.yml`) is manual-dispatch and:
 
 1. Builds **libmp3lame 3.100** from the pinned source tarball
@@ -30,8 +30,8 @@ placed at `.github/workflows/ios-ipa.yml`) is manual-dispatch and:
    the AppIcon appiconset.
 4. Runs `xcodebuild` for a generic iOS device with
    `CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO`.
-5. Packages `Payload/` into `Jazb-iOS-1.0.1-unsigned.ipa`, uploads it as a
-   workflow artifact, and publishes it on the `ios-v1.0.1` release with
+5. Packages `Payload/` into `Jazb-iOS-1.0.2-unsigned.ipa`, uploads it as a
+   workflow artifact, and publishes it on the `ios-v1.0.2` release with
    `--latest=false` — the desktop release keeps the Latest flag, exactly
    like the `android-v*` rule.
 
@@ -79,8 +79,13 @@ client identities, and reads `streamingData`:
 
 - Progressive MP4 formats are offered directly.
 - If the best adaptive MP4 (AVC) video beats them, the video + best AAC
-  audio pair is downloaded as one item and **merged into a single MP4**
-  with `AVMutableComposition`/`AVAssetExportSession`.
+  audio pair is downloaded as one item and **remuxed into a single
+  standard MP4** with an `AVAssetReader` + `AVAssetWriter` passthrough
+  pipeline (samples copied untouched, timestamps preserved). The
+  previous `AVMutableComposition`/`AVAssetExportSession` merge failed
+  on-device against these fragmented-MP4 (DASH) files; if the remux
+  fails, the download **fails** — a soundless video-only file is never
+  recorded as a completed download.
 - Formats protected by `signatureCipher` are deciphered best-effort by
   extracting the cipher function from the player's `base.js` and running
   it in JavaScriptCore. The `n` parameter is **not** transformed, so
@@ -108,6 +113,17 @@ bump the versions when they start failing.
   (visible in the Files app), with progress, pause/resume where
   URLSession allows, and completion notifications (Settings toggle,
   default ON).
+- Engine streams (YouTube/googlevideo): a **chunked ranged downloader**
+  on a foreground `URLSession` — sequential bounded **2 MiB Range
+  requests** carrying the User-Agent of the client that minted the URL
+  (googlevideo refuses plain GETs and open-ended ranges; bounded ranges
+  are answered like the official player fetches them). The total size
+  is learned from the first chunk's `Content-Range`. If a URL is
+  refused (403) mid-download, the same video is **re-resolved once**
+  through the engine and the download resumes at the current offset
+  with the fresh URL; a second refusal fails the item in the Queue.
+  Adaptive pairs are fetched as two legs of one queue item and remuxed
+  (see above); a pair only ever completes as a real merged MP4.
 - HLS (`.m3u8`): `AVAssetDownloadTask` into the system media store, then
   an `AVAssetExportSession` export to MP4 in Downloads. If the export
   fails, the asset is kept for in-app playback and the history entry
@@ -139,7 +155,11 @@ Downloads are integrity-checked: if a server answers a stream request
 with an HTML page, the download **fails** — the item stays in the Queue
 in a failed state with the reason, the payload is deleted, and no
 history entry is written. A 1.0 bug recorded such pages (~155 KB of
-HTML) as completed downloads; 1.0.1 makes that impossible.
+HTML) as completed downloads; 1.0.1 makes that impossible. Likewise,
+a 1.0.1 device test showed adaptive pairs "completing" as soundless
+video-only files when the old composition-based merge failed; 1.0.2
+removes that path entirely — a pair whose remux fails is a failed
+download, never a history entry.
 
 ## Licensing note
 

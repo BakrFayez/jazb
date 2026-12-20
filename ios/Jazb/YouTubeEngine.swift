@@ -9,7 +9,12 @@ import Foundation
 /// - Progressive MP4 formats (muxed video+audio) are offered directly.
 /// - When the best adaptive MP4 (AVC) video beats the best progressive, the
 ///   adaptive video + best AAC audio pair is offered as one choice and
-///   merged into a single MP4 after download (DownloadManager).
+///   remuxed into a single MP4 after download (DownloadManager).
+///
+/// Candidates carry the minting client's User-Agent and the watch page
+/// URL: googlevideo expects the same agent on the stream downloads, and
+/// the page URL lets the download manager re-resolve once when a stream
+/// URL is refused (403) mid-download.
 /// - "MP3 — audio only" runs the LAME pipeline on the chosen stream's audio.
 ///
 /// Ciphered formats are deciphered best-effort (see SignatureDecipher).
@@ -103,14 +108,14 @@ final class YouTubeEngine {
     func resolve(url: URL) async -> Result? {
         guard let videoID = Self.videoID(from: url) else { return nil }
         for client in Self.clients {
-            if let result = await resolve(videoID: videoID, client: client) {
+            if let result = await resolve(videoID: videoID, client: client, pageURL: url) {
                 return result
             }
         }
         return nil
     }
 
-    private func resolve(videoID: String, client: Client) async -> Result? {
+    private func resolve(videoID: String, client: Client, pageURL: URL) async -> Result? {
         guard let endpoint = URL(string: "https://youtubei.googleapis.com/youtubei/v1/player?key=\(client.key)&prettyPrint=false") else { return nil }
         var clientBody: [String: Any] = [
             "clientName": client.name,
@@ -164,7 +169,8 @@ final class YouTubeEngine {
             .filter { $0.hasVideo && $0.hasAudio && $0.mimeType.hasPrefix("video/mp4") }
             .sorted { $0.height > $1.height }
         for f in progressive {
-            candidates.append(makeCandidate(format: f, title: title, duration: duration, videoID: videoID))
+            candidates.append(makeCandidate(format: f, title: title, duration: duration, videoID: videoID,
+                                            client: client, pageURL: pageURL))
         }
 
         // Adaptive pair — only when it beats the best progressive height.
@@ -184,6 +190,9 @@ final class YouTubeEngine {
                                     referer: "https://www.youtube.com/watch?v=\(videoID)")
             c.displayTitle = "\(video.qualityLabel ?? "\(video.height)p") MP4"
             c.audioCompanion = audioURL
+            c.audioCompanionSize = audio.contentLength
+            c.userAgent = client.userAgent
+            c.pageURL = pageURL
             c.thumbnailURL = Self.thumbnailURL(videoID: videoID)
             candidates.insert(c, at: 0)
         }
@@ -192,11 +201,14 @@ final class YouTubeEngine {
         return Result(title: title, candidates: Ranker.rank(candidates))
     }
 
-    private func makeCandidate(format f: Format, title: String, duration: Double?, videoID: String) -> StreamCandidate {
+    private func makeCandidate(format f: Format, title: String, duration: Double?, videoID: String,
+                               client: Client, pageURL: URL) -> StreamCandidate {
         var c = StreamCandidate(url: f.url!, kind: .video, label: "youtube",
                                 priority: 4, duration: duration, transferSize: f.contentLength,
                                 referer: nil)
         c.displayTitle = "\(f.qualityLabel ?? "\(f.height)p") MP4"
+        c.userAgent = client.userAgent
+        c.pageURL = pageURL
         c.thumbnailURL = Self.thumbnailURL(videoID: videoID)
         return c
     }

@@ -26,9 +26,18 @@ struct StreamCandidate: Identifiable {
     /// when nil the row falls back to the URL's last path component.
     var displayTitle: String? = nil
     /// Adaptive-streaming audio companion (YouTube): for "Video" the manager
-    /// downloads it after the video leg and merges both into one MP4;
+    /// downloads it after the video leg and remuxes both into one MP4;
     /// for "MP3 — audio only" it downloads the companion alone.
     var audioCompanion: URL? = nil
+    /// The companion's byte size when the engine knows it (progress totals).
+    var audioCompanionSize: Int64? = nil
+    /// Engine streams only: the User-Agent of the client that minted the
+    /// stream URLs. googlevideo expects the same agent on the downloads,
+    /// and its presence marks the candidate for the chunked downloader.
+    var userAgent: String? = nil
+    /// Engine streams only: the page the streams were resolved from, kept
+    /// so a refused (403) stream URL can be re-resolved once for a fresh one.
+    var pageURL: URL? = nil
     /// Artwork for the content (YouTube thumbnail, or the page's og:image),
     /// carried into the history entry when the download completes.
     var thumbnailURL: URL? = nil
@@ -40,13 +49,20 @@ struct StreamCandidate: Identifiable {
     }
 
     var kindBadge: String {
+        // The chip follows the candidate's KIND, never just the URL: engine
+        // stream URLs are extensionless, and a .video candidate must not be
+        // downgraded to "FILE" because its URL carries no extension.
+        let ext = url.pathExtension.uppercased()
         switch kind {
         case .manifest:
             return url.pathExtension.lowercased() == "mpd" ? "DASH" : "HLS"
         case .audio:
-            return url.pathExtension.uppercased().isEmpty ? "AUDIO" : url.pathExtension.uppercased()
-        case .video, .file:
-            return url.pathExtension.uppercased().isEmpty ? "FILE" : url.pathExtension.uppercased()
+            return ext.isEmpty ? "AUDIO" : ext
+        case .video:
+            if !ext.isEmpty { return ext }
+            return displayTitle?.contains("MP4") == true ? "MP4" : "VIDEO"
+        case .file:
+            return ext.isEmpty ? "FILE" : ext
         }
     }
 }

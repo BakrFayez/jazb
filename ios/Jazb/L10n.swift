@@ -33,6 +33,7 @@ struct L10n {
         "nothing_downloadable": ("لا يوجد محتوى قابل للتنزيل في هذه الصفحة — جرّب المتصفح المدمج", "Nothing downloadable was found on this page — try the built-in browser"),
         "error_html_page": ("وصلت صفحة ويب بدل الملف المطلوب", "A web page arrived instead of the requested file"),
         "error_not_media": ("الملف الذي وصل ليس وسائط صالحة", "What arrived is not valid media"),
+        "error_stream_failed": ("تعذّر تنزيل البث؛ حاول مرة أخرى", "The stream could not be downloaded; please try again"),
         "open_in_browser_hint": ("جرّب فتح الصفحة في المتصفح الداخلي وتشغيل الفيديو هناك", "Try opening the page in the built-in browser and playing the video there"),
         "choose_format": ("اختر صيغة التنزيل", "Choose download format"),
         "format_video": ("فيديو", "Video"),
