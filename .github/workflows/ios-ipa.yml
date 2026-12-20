@@ -36,7 +36,7 @@ jobs:
           export CC="$(xcrun --sdk iphoneos -f clang)"
           export CFLAGS="-arch arm64 -isysroot ${SDK} -miphoneos-version-min=16.0 -O2"
           export LDFLAGS="-arch arm64 -isysroot ${SDK}"
-          ./configure --host=arm64-apple-darwin --disable-shared --enable-static \
+          ./configure --host=arm-apple-darwin --disable-shared --enable-static \
                       --disable-frontend --prefix="$PWD/out"
           make -j"$(sysctl -n hw.ncpu)"
           make install
