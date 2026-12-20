@@ -193,7 +193,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ -d \"$SRCROOT/Jazb/Fonts\" ]; then\n  for f in \"$SRCROOT\"/Jazb/Fonts/*.ttf \"$SRCROOT\"/Jazb/Fonts/*.otf; do\n    [ -f \"$f\" ] && cp \"$f\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\n  done\nfi\n";
+			shellScript = "if [ -d \"$SRCROOT/Jazb/Fonts\" ]; then\n  for f in \"$SRCROOT\"/Jazb/Fonts/*.ttf \"$SRCROOT\"/Jazb/Fonts/*.otf; do\n    [ -f \"$f\" ] && cp \"$f\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\n  done\nfi\nexit 0\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
