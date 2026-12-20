@@ -34,7 +34,7 @@ jobs:
           cd "lame-${LAME_VERSION}"
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
           export CC="$(xcrun --sdk iphoneos -f clang)"
-          export CFLAGS="-arch arm64 -isysroot ${SDK} -miphoneos-version-min=16.0 -O2"
+          export CFLAGS="-arch arm64 -isysroot ${SDK} -miphoneos-version-min=16.0 -O2 -Wno-implicit-function-declaration -Wno-implicit-int -Wno-incompatible-function-pointer-types"
           export LDFLAGS="-arch arm64 -isysroot ${SDK}"
           ./configure --host=arm-apple-darwin --disable-shared --enable-static \
                       --disable-frontend --prefix="$PWD/out"
