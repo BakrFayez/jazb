@@ -1,0 +1,120 @@
+name: Build iOS IPA (unsigned)
+
+# Manual dispatch only. Builds Jazb for iOS on a macOS runner and publishes
+# the UNSIGNED IPA on the ios-v1.0 release. Bakr signs and installs it with
+# his own developer certificate. The release is deliberately NOT marked
+# Latest (same rule as android-v*: the desktop release keeps the Latest flag).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app || sudo xcode-select -s /Applications/Xcode.app
+
+      # --- libmp3lame: real MP3 encoding is a hard requirement, so this step
+      # --- FAILS THE BUILD LOUDLY if the library cannot be produced. -------
+      - name: Build libmp3lame 3.100 for arm64-iOS
+        run: |
+          set -euo pipefail
+          LAME_VERSION=3.100
+          cd "$RUNNER_TEMP"
+          curl -fL -o lame.tar.gz "https://downloads.sourceforge.net/project/lame/lame/${LAME_VERSION}/lame-${LAME_VERSION}.tar.gz" \
+            || curl -fL -o lame.tar.gz "http://deb.debian.org/debian/pool/main/l/lame/lame_${LAME_VERSION}.orig.tar.gz"
+          tar xzf lame.tar.gz
+          cd "lame-${LAME_VERSION}"
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          export CC="$(xcrun --sdk iphoneos -f clang)"
+          export CFLAGS="-arch arm64 -isysroot ${SDK} -miphoneos-version-min=16.0 -O2"
+          export LDFLAGS="-arch arm64 -isysroot ${SDK}"
+          ./configure --host=arm64-apple-darwin --disable-shared --enable-static \
+                      --disable-frontend --prefix="$PWD/out"
+          make -j"$(sysctl -n hw.ncpu)"
+          make install
+          mkdir -p "$GITHUB_WORKSPACE/ios/Vendor/lame/include" "$GITHUB_WORKSPACE/ios/Vendor/lame/lib"
+          cp out/include/lame/lame.h "$GITHUB_WORKSPACE/ios/Vendor/lame/include/lame.h"
+          cp out/lib/libmp3lame.a "$GITHUB_WORKSPACE/ios/Vendor/lame/lib/libmp3lame.a"
+          echo "Built library:"
+          lipo -info "$GITHUB_WORKSPACE/ios/Vendor/lame/lib/libmp3lame.a"
+
+      - name: Verify the MP3 encoder library is in place
+        run: |
+          set -euo pipefail
+          test -f ios/Vendor/lame/lib/libmp3lame.a || { echo "::error::libmp3lame.a missing — refusing to build an app without real MP3"; exit 1; }
+          test -f ios/Vendor/lame/include/lame.h || { echo "::error::lame.h missing — refusing to build an app without real MP3"; exit 1; }
+          lipo -info ios/Vendor/lame/lib/libmp3lame.a | grep -q "arm64" || { echo "::error::libmp3lame.a is not arm64"; exit 1; }
+
+      # Cairo is the family typeface (OFL). Fail-soft: without the files the
+      # app falls back to the system font at runtime.
+      - name: Download Cairo fonts (OFL, fail-soft)
+        run: |
+          mkdir -p ios/Jazb/Fonts
+          curl -fL -o "ios/Jazb/Fonts/Cairo.ttf" \
+            "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" \
+            || echo "::warning::Cairo download failed — the app will use the system font"
+
+      # The app icon: the repo's own 1024 master, copied into the appiconset.
+      - name: Copy the app icon into the asset catalog
+        run: |
+          set -euo pipefail
+          test -f assets/icon-1024.png || { echo "::error::assets/icon-1024.png not found in the repository"; exit 1; }
+          cp assets/icon-1024.png ios/Jazb/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+      - name: Build the app (unsigned, generic iOS device)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios/Jazb.xcodeproj \
+            -scheme Jazb \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package the unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/Jazb.app"
+          test -d "$APP_PATH" || { echo "::error::Jazb.app was not produced"; exit 1; }
+          rm -rf Payload Jazb-iOS-1.0-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry Jazb-iOS-1.0-unsigned.ipa Payload
+          ls -lh Jazb-iOS-1.0-unsigned.ipa
+
+      - name: Upload the IPA as a workflow artifact (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jazb-iOS-1.0-unsigned
+          path: Jazb-iOS-1.0-unsigned.ipa
+
+      # Published on tag ios-v1.0. --latest=false is explicit: gh would
+      # otherwise claim the Latest flag for the newest release, which must
+      # stay with the desktop release (the android-v* rule, applied to iOS).
+      - name: Publish the IPA on the ios-v1.0 release (never Latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NOTES="Jazb for iOS 1.0 — native SwiftUI app, UNSIGNED build. Sign it with your own developer certificate before installing (see ios/README.md in the repository). Engine: built-in browser + webview resolver + native YouTube engine (best-effort); real MP3 via the bundled LAME encoder."
+          if gh release view ios-v1.0 >/dev/null 2>&1; then
+            gh release upload ios-v1.0 Jazb-iOS-1.0-unsigned.ipa --clobber
+          else
+            gh release create ios-v1.0 \
+              --title "Jazb iOS 1.0" \
+              --notes "$NOTES" \
+              --latest=false \
+              Jazb-iOS-1.0-unsigned.ipa
+          fi
